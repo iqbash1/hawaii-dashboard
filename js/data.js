@@ -98,7 +98,7 @@ const DASHBOARD_DATA = {
       "2022": 275.9,
       "2023": 244.5,
       "2024": 230.3,
-      "2025": 213.7
+      "2025": 213.6
     },
     "medianSeries": {
       "1960": 97,
@@ -162,11 +162,11 @@ const DASHBOARD_DATA = {
       "2018": 344.3,
       "2019": 349.65,
       "2020": 373.7,
-      "2021": 338.75,
-      "2022": 362.4,
-      "2023": 352.7,
-      "2024": 330.15,
-      "2025": 300.25
+      "2021": 338.5,
+      "2022": 362.5,
+      "2023": 352.75,
+      "2024": 330.35,
+      "2025": 299.65
     },
     "policyLevers": "<ul class='cn-focus-list'><li><strong>Community and geography</strong> · Tight-knit multigenerational households and island isolation both suppress violent crime; comprehensive gun laws limit the most lethal weapon types. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8460118/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a></li><li><strong>Violence intervention</strong> · Community violence intervention programs and youth-facing workers drove recent national crime declines; federal CVI funding has since been cut roughly in half. <a href=\"https://counciloncj.org/whats-driving-the-drop-in-homicide-how-low-might-it-go/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a></li><li><strong>Treatment and housing access</strong> · No long-term dual-diagnosis residential treatment exists outside Oʻahu <a href=\"https://health.hawaii.gov/substance-abuse/files/2023/05/Draft-State-Plan-2022-May-2023-Edition.pdf\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; housing instability is linked to increased violence in neglected neighborhoods. <a href=\"https://www.brookings.edu/articles/want-to-reduce-violence-invest-in-place/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a></li></ul>",
     "nextUpdate": "Oct",
@@ -287,7 +287,7 @@ const DASHBOARD_DATA = {
       "2022": 2591.5,
       "2023": 2196.8,
       "2024": 2058.2,
-      "2025": 1681.9
+      "2025": 1682
     },
     "medianSeries": {
       "1960": 1469.1,
@@ -351,11 +351,11 @@ const DASHBOARD_DATA = {
       "2018": 2248.05,
       "2019": 2112.25,
       "2020": 1959.05,
-      "2021": 1616.25,
-      "2022": 1857.75,
-      "2023": 1812.95,
-      "2024": 1692.8,
-      "2025": 1469.6
+      "2021": 1616.3,
+      "2022": 1857.8,
+      "2023": 1813.1,
+      "2024": 1692.95,
+      "2025": 1469.8
     },
     "policyLevers": "<ul class='cn-focus-list'><li><strong>Treatment and diversion</strong> · Drug courts reduce recidivism roughly 12 percentage points on average <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC3859122/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; methamphetamine drives a disproportionate share of theft-driven crime in Hawaiʻi, yet only a fraction of those needing treatment receive it. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8111791/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a></li><li><strong>Place-based prevention</strong> · Hot-spots policing produces statistically significant property-crime reductions without displacing crime to nearby areas <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8356500/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; improved street lighting cuts crime roughly 21 percent in treated areas, partly through stronger more eyes on the block. <a href=\"https://www.campbellcollaboration.org/review/effects-of-improved-street-lighting-on-crime/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a></li><li><strong>Reentry and supervision</strong> · Hawaiʻi’s Justice Reinvestment Initiative shifted resources toward supervising higher-risk individuals and community treatment <a href=\"https://csgjusticecenter.org/projects/justice-reinvestment/past-states/hawaii/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; recidivism falls when reentry programs pair housing stability with employment support and behavioral health services. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC3859122/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a></li></ul>",
     "nextUpdate": "Oct",
@@ -507,7 +507,8 @@ const DASHBOARD_DATA = {
       "2021": 0.039,
       "2022": 0.035,
       "2023": 0.032,
-      "2024": 0.035
+      "2024": 0.035,
+      "2025": 0.041
     },
     "medianSeries": {
       "2010": 0.143,
@@ -523,7 +524,8 @@ const DASHBOARD_DATA = {
       "2021": 0.0735,
       "2022": 0.0675,
       "2023": 0.066,
-      "2024": 0.073
+      "2024": 0.073,
+      "2025": 0.078
     },
     "policyLevers": "<ul class='cn-focus-list'><li><strong>Employer mandate foundation</strong> · The 1974 Prepaid Health Care Act remains the only state employer health-insurance mandate in the U.S., anchoring coverage for workers who log 20 or more hours per week <a href=\"https://laborcenter.berkeley.edu/hawaiis-prepaid-health-care-act/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; weak enforcement and a frozen 20-hour threshold leave part-time and gig workers exposed. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8634008/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a></li><li><strong>Medicaid and marketplace reach</strong> · States that expanded Medicaid cut low-income uninsured rates by more than half between 2013 and 2022 <a href=\"https://www.kff.org/report-section/the-effects-of-medicaid-expansion-under-the-aca-updated-findings-from-a-literature-review-report/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; Hawaiʻi’s Med-QUEST enrollment grew 62 percent after expansion, but post-pandemic unwinding disenrolled millions nationally and coverage churn remains a risk. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC12514626/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a></li><li><strong>Outreach and equity gaps</strong> · Navigator-assisted enrollment sharply raises sign-up rates among limited-English and immigrant communities <a href=\"https://www.macpac.gov/subtopic/changes-in-coverage-and-access/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; Migrants from Pacific Island nations (Micronesia, Marshall Islands, Palau) who shifted to marketplace plans saw mortality rise 43 percent, underscoring the cost of coverage gaps for vulnerable populations. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8634008/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a></li></ul>",
     "nextUpdate": "Sep",
@@ -1058,7 +1060,7 @@ const DASHBOARD_DATA = {
       "2023": 0.0287,
       "2024": 0.0277,
       "2025": 0.0234,
-      "2026": 0.0251
+      "2026": 0.0254
     },
     "medianSeries": {
       "1976": 0.0666,
@@ -1111,15 +1113,11 @@ const DASHBOARD_DATA = {
       "2023": 0.0319,
       "2024": 0.036,
       "2025": 0.0395,
-      "2026": 0.0406
+      "2026": 0.0404
     },
     "policyLevers": "<ul class='cn-focus-list'><li><strong>Tourism employment floor</strong> · Hawaiʻi's visitor economy provides a persistent baseline of service-sector jobs, but tourism-related sectors had recovered to only 94% of pre-pandemic GDP by late 2024 <a href=\"https://dbedt.hawaii.gov/economic/qser/outlook-economy/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; roughly 50% of hospitality tasks are technically automatable, posing a medium-term displacement risk. <a href=\"https://www.mckinsey.com/industries/travel/our-insights/future-of-tourism-bridging-the-labor-gap-enhancing-customer-experience\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a></li><li><strong>Sector-based training</strong> · Randomized trials of programs such as Project QUEST and Year Up show sustained earnings gains of $5,000-$8,000 per year lasting a decade or more <a href=\"https://www.brookings.edu/articles/do-sectoral-training-programs-work-what-the-evidence-on-project-quest-and-year-up-really-shows/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; Hawaiʻi's federally funded training pipeline aligns with this model but remains small relative to at-risk occupations. <a href=\"https://labor.hawaii.gov/wp-content/uploads/2025/12/WIOA-Annual-Report-PY24_12.01.2025.pdf\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a></li><li><strong>Reemployment speed</strong> · Rapid-reattachment services such as reemployment bonuses and job-search assistance shorten unemployment spells more cost-effectively than extended benefits <a href=\"https://www.brookings.edu/articles/building-americas-job-skills-with-effective-workforce-programs-a-training-strategy-to-raise-wages-and-increase-work-opportunities/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; Hawaiʻi's single-sector concentration amplifies the value of cross-industry reskilling during tourism downturns. <a href=\"https://uhero.hawaii.edu/potential-opportunities-to-diversify-the-economy-of-hawai%CA%BBi/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a></li></ul>",
     "nextUpdate": "Mar",
-    "latestMonthly": {
-      "value": 2.8,
-      "period": "Sep 2026",
-      "asOf": "2026-10-28"
-    },
+    "latestMonthly": {"value":2.8,"period":"Oct 2026","asOf":"2026-11-28"},
     "rankHistoryNarrative": {
       "summary": "Hawaiʻi has ranked in the top 10 in roughly two thirds of the past 40 years, with a weak stretch in the late 1990s when the rank reached #46. The sharpest break was 2020, when tourism dependence drove unemployment to 11.7 percent and the rank to #49. Recovery was gradual: #26 in 2022, back inside the top 10 by 2024, and #2 in both 2025 and 2026. That matches the best showing since 2018, though short of the #1 ranks of 2017 and the mid-2000s.",
       "mode": "protect",
@@ -1274,11 +1272,7 @@ const DASHBOARD_DATA = {
     },
     "policyLevers": "<ul class='cn-focus-list'><li><strong>Childcare cost and supply</strong> · Infant care in Hawaiʻi averages $21,167 per year, ranking 6th-highest nationally and consuming roughly 20% of median family income <a href=\"https://www.epi.org/child-care-costs-in-the-united-states/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; federal research finds higher childcare subsidy spending significantly increases low-income mothers' labor force participation. <a href=\"https://aspe.hhs.gov/effects-child-care-subsidies-maternal-labor-force-participation-united-states\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a></li><li><strong>Aging-driven exits</strong> · Population aging reduced U.S. labor force participation by over 3 percentage points from 2000 to 2017 <a href=\"https://www.minneapolisfed.org/article/2023/whos-not-working-understanding-the-uss-aging-workforce\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; Hawaiʻi's median age is among the highest in the nation, and roughly 1.6 million excess retirements nationally during the pandemic have not fully reversed. <a href=\"https://www.atlantafed.org/research-and-data/publications/policy-hub-macroblog/2023/04/21/retirement-and-its-impact-on-labor-supply\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a></li><li><strong>Discouraged and disabled workers</strong> · Childcare-related nonparticipation rose 43% from mid-2023 to late 2024 <a href=\"https://www.kansascityfed.org/research/economic-bulletin/cost-of-childcare-increasingly-weighs-on-labor-force-engagement/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; high living costs in Hawaiʻi amplify barriers for workers deciding whether working is worth the cost, particularly those with disabilities or limited transportation. <a href=\"https://dbedt.hawaii.gov/economic/qser/labor-force/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a></li></ul>",
     "nextUpdate": "Mar",
-    "latestMonthly": {
-      "value": 61.3,
-      "period": "Sep 2026",
-      "asOf": "2026-10-28"
-    },
+    "latestMonthly": {"value":61.6,"period":"Oct 2026","asOf":"2026-11-28"},
     "rankHistoryNarrative": {
       "summary": "Hawaiʻi ranked #2 in 1976 and has fallen to #37 in 2025. The decline tracks the shift from plantation agriculture to tourism and hospitality, with part-time schedules and lower wages replacing full-time cross-skill employment.",
       "mode": "learn",
@@ -1452,7 +1446,8 @@ const DASHBOARD_DATA = {
       "2021": 0.5799,
       "2022": 0.5783,
       "2023": 0.5665,
-      "2024": 0.5496
+      "2024": 0.5496,
+      "2025": 0.5511
     },
     "medianSeries": {
       "2005": 0.4759,
@@ -1473,7 +1468,8 @@ const DASHBOARD_DATA = {
       "2021": 0.4901,
       "2022": 0.4952,
       "2023": 0.4927,
-      "2024": 0.4939
+      "2024": 0.4939,
+      "2025": 0.4971
     },
     "policyLevers": "<ul class='cn-focus-list'><li><strong>Housing supply and permitting</strong> · Preliminary research finds Minneapolis rents grew 17-34% less after eliminating single-family zoning <a href=\"https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5347083\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; each new building lowers nearby rents 5-7% through tenants moving up and freeing units for others <a href=\"https://direct.mit.edu/rest/article/105/2/359/100977/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>. Hawaiʻi's permitting and regulatory process is among the slowest in the nation <a href=\"https://uhero.hawaii.edu/the-hawaii-housing-factbook-2025/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>.</li><li><strong>Affordability preservation</strong> · Rent stabilization alone has not reduced burden in high-cost states; preserving existing affordable units is the cheaper path, with new construction costing about 25 to 45 percent more per unit over a 50-year lifecycle. <a href=\"https://nhc.org/wp-content/uploads/2017/10/CostComparison_LifeCylceUnderwriting_workingpaper.pdf\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a></li><li><strong>Rental assistance</strong> · HUD data shows vouchers cut participant housing costs by roughly half, but fewer than 1 in 4 eligible households nationally receives them. <a href=\"https://www.cbpp.org/research/housing/policy-basics-the-housing-choice-voucher-program\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a></li></ul>",
     "nextUpdate": "Sep",
@@ -1525,7 +1521,8 @@ const DASHBOARD_DATA = {
           "2021": 0.3073,
           "2022": 0.272,
           "2023": 0.2854,
-          "2024": 0.2814
+          "2024": 0.2814,
+          "2025": 0.2899
         },
         "medianSeries": {
           "2005": 0.24,
@@ -1546,7 +1543,8 @@ const DASHBOARD_DATA = {
           "2021": 0.2512,
           "2022": 0.2525,
           "2023": 0.2477,
-          "2024": 0.244
+          "2024": 0.244,
+          "2025": 0.2425
         }
       }
     }
@@ -1595,7 +1593,8 @@ const DASHBOARD_DATA = {
       "2021": 8.51,
       "2022": 8.87,
       "2023": 8.88,
-      "2024": 8.69
+      "2024": 8.69,
+      "2025": 8.58
     },
     "medianSeries": {
       "2005": 3.305,
@@ -1616,7 +1615,8 @@ const DASHBOARD_DATA = {
       "2021": 3.785,
       "2022": 4.075,
       "2023": 4.105,
-      "2024": 4.19
+      "2024": 4.19,
+      "2025": 4.175
     },
     "policyLevers": "<ul class='cn-focus-list'><li><strong>Zoning and land use</strong> · Restrictive zoning raises housing prices across U.S. markets <a href=\"https://www.sciencedirect.com/science/article/abs/pii/S009411902500049X\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; Honolulu permits average 393 days, the primary construction bottleneck, and fewer than 25% of households can afford the median single-family home <a href=\"https://uhero.hawaii.edu/the-hawaii-housing-factbook-2025/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>.</li><li><strong>Construction cost and supply</strong> · New housing supply moderates price growth in surrounding areas <a href=\"https://direct.mit.edu/rest/article/105/2/359/100977/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; island geography, Jones Act shipping premiums, and a national housing underproduction of 3.8 million units compound Hawaiʻi's shortage <a href=\"https://upforgrowth.org/news_insights/high-housing-underproduction-regions-can-build-middle-income-housing-if-policies-are-supportive/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>.</li><li><strong>Income and economic base</strong> · Slow income growth combined with high prices means the affordability gap keeps widening; economic diversification beyond tourism is the demand-side counterpart to supply reform <a href=\"https://files.hawaii.gov/dbedt/economic/data_reports/EconDiversification/Diversification2024.pdf\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>.</li></ul>",
     "nextUpdate": "Sep",
@@ -1830,7 +1830,8 @@ const DASHBOARD_DATA = {
       "2020": 0.2222,
       "2022": 0.2155,
       "2023": 0.2162,
-      "2024": 0.1547
+      "2024": 0.1547,
+      "2025": 0.1566
     },
     "medianSeries": {
       "2000": 0.0736,
@@ -1855,7 +1856,8 @@ const DASHBOARD_DATA = {
       "2020": 0.0836,
       "2022": 0.0744,
       "2023": 0.0708,
-      "2024": 0.0648
+      "2024": 0.0648,
+      "2025": 0.0631
     },
     "policyLevers": "<ul class='cn-focus-list'><li><strong>Preventive maintenance funding</strong> · FHWA research shows preventive treatments applied while pavement is still in acceptable condition are four to five times more cost-effective than allowing roads to deteriorate to reconstruction <a href=\"https://www.fhwa.dot.gov/preservation/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; Hawaiʻi's salt air, heavy rainfall, and volcanic soil accelerate deterioration faster than on the mainland.</li><li><strong>Revenue and asset management</strong> · Hawaiʻiʻs road usage charge launched for EVs in 2025 and expands to all vehicles by 2033, potentially restoring the revenue base <a href=\"https://hidot.hawaii.gov/hawai%CA%BBi-road-usage-charge-program/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; Concentrating maintenance spending on the highest-traffic segments, where failure has no alternate route, yields the largest returns per dollar <a href=\"https://hidot.hawaii.gov/highways/files/2024/05/HDOT_TAMP_Final_May_2024.pdf\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>.</li><li><strong>Federal funding and project delivery</strong> · Federal infrastructure-law funds allocate roughly $510 million to Hawaiʻi over five years with state-of-good-repair requirements directing more to maintenance; Virginia's SMART SCALE program shows how capital projects can be scored on cost-effectiveness before funding rather than chosen ad hoc <a href=\"https://smartscale.virginia.gov/how-it-works/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>.</li></ul>",
     "nextUpdate": "Nov",
@@ -1956,7 +1958,8 @@ const DASHBOARD_DATA = {
       "2021": 0.9134,
       "2022": 0.9129,
       "2023": 0.9262,
-      "2024": 0.9304
+      "2024": 0.9304,
+      "2025": 0.9446
     },
     "medianSeries": {
       "2016": 0.8101,
@@ -1966,7 +1969,8 @@ const DASHBOARD_DATA = {
       "2021": 0.899,
       "2022": 0.9067,
       "2023": 0.9191,
-      "2024": 0.9281
+      "2024": 0.9281,
+      "2025": 0.9342
     },
     "policyLevers": "<ul class='cn-focus-list'><li><strong>Last-mile deployment</strong> · $149 million in federal broadband funding targets approximately 7,000 unserved locations <a href=\"https://broadband.hawaii.gov/about/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>, with 82% allocated to fiber builds <a href=\"https://broadband.hawaii.gov/digitalequityplan/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>.</li><li><strong>Affordability and adoption</strong> · The federal Affordable Connectivity Program expired in June 2024, ending a $30/month subsidy for 23 million households nationally <a href=\"https://www.fcc.gov/acp\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; restoring or replacing this subsidy is the most direct lever for mobile-only households <a href=\"https://dbedt.hawaii.gov/hhfdc/files/2025/06/Broadband-Connectivity-Report-Final-062724.pdf\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>.</li><li><strong>Digital skills and device access</strong> · Census data shows broadband subscription rates drop sharply for lower-income and less-educated households regardless of infrastructure availability <a href=\"https://www2.census.gov/library/publications/2024/demo/acs-56.pdf\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; Hawaiʻi funded six digital navigator positions across the islands in 2025-2026 to address skills and device gaps beyond connectivity <a href=\"https://broadbandbreakfast.com/hawaii-implements-digital-navigators-with-expected-bead-funding/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>.</li></ul>",
     "nextUpdate": "Sep",
@@ -2131,11 +2135,7 @@ const DASHBOARD_DATA = {
     },
     "policyLevers": "<ul class='cn-focus-list'><li><strong>Fuel mix and renewable transition</strong> · KIUC on Kauaʻi posts the lowest residential rates statewide through fixed-price solar-plus-battery contracts <a href=\"https://kiuc.coop/renewable-portfolio\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; scaling similar procurement to Oʻahu and Maui could displace the petroleum generation that keeps evening rates highest <a href=\"https://puc.hawaii.gov/wp-content/uploads/2025/01/Hawaii-PUC-Energy-Inclinations-White-Paper-FINAL.12.31.24_signed.pdf\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>.</li><li><strong>Grid modernization costs</strong> · The PUC capped HECOʻs Waiau repowering cost recovery and required 51% renewable fuel by 2032 <a href=\"https://energy.hawaii.gov/energy-affordability-signalled-as-state-priority-public-utilities-commission-heeds-calls-for-rate-accountability-in-waiau-repowering/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; phased cost recovery and competitive procurement can limit ratepayer exposure during the transition <a href=\"https://energy.hawaii.gov/wp-content/uploads/2026/01/2025-HSEO-Annual-Report.pdf\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>.</li><li><strong>Rate design and affordability</strong> · HECO's new time-of-use billing shifts price signals across daytime, evening peak, and overnight periods <a href=\"https://puc.hawaii.gov/energy/der/ard/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; pending rate cases and wildfire mitigation spending of $450 million through 2027 could push bills higher before renewables bring long-term savings <a href=\"https://www.hawaiianelectric.com/billing-and-payment/rates-and-regulations/effective-rate-summary\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>.</li></ul>",
     "nextUpdate": "Mar",
-    "latestMonthly": {
-      "value": 47.18,
-      "period": "Aug 2026",
-      "asOf": "2026-10-28"
-    },
+    "latestMonthly": {"value":48.31,"period":"Sep 2026","asOf":"2026-11-28"},
     "rankHistoryNarrative": {
       "summary": "Hawaiʻi has ranked #50 in every year since the mid-1990s except 1998. The 1973 oil embargo opened a permanent gap: mainland grids shifted to gas and coal while Hawaiʻi stayed on oil. Renewables, on the state's rooftop-inclusive RPS measure, have grown to over a third of electricity sales by 2025, but transition capital costs pass through to ratepayers and the price gap has widened, not closed.",
       "mode": "learn",
@@ -2233,11 +2233,7 @@ const DASHBOARD_DATA = {
     },
     "policyLevers": "<ul class='cn-focus-list'><li><strong>Utility-scale procurement</strong> · Renewable share reached 36% statewide in 2025, and an executive order accelerated the 100% target to 2035 for neighbor islands <a href=\"https://energy.hawaii.gov/wp-content/uploads/2026/01/2025-HSEO-Annual-Report.pdf\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; Scaling Oʻahu procurement to match neighbor-island renewable progress is the binding constraint for statewide gains <a href=\"https://energy.hawaii.gov/hawaii-clean-energy-initiative/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>.</li><li><strong>Storage and grid integration</strong> · KIUC reached 51% renewable by 2024 through co-located solar-plus-battery contracts <a href=\"https://kiuc.coop/renewable-portfolio\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>, proving isolated island grids can integrate high shares <a href=\"https://puc.hawaii.gov/wp-content/uploads/2025/01/Hawaii-PUC-Energy-Inclinations-White-Paper-FINAL.12.31.24_signed.pdf\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>.</li><li><strong>Permitting and interconnection</strong> · A 2025 strategic partnership with JERA aims to accelerate grid modernization <a href=\"https://energy.hawaii.gov/wp-content/uploads/2026/01/2025-HSEO-Annual-Report.pdf\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; streamlining interconnection review from the current multi-year timeline is the highest-leverage change <a href=\"https://cnee.colostate.edu/wp-content/uploads/2025/11/Updated_HI-State-Brief_2025.pdf\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>.</li></ul>",
     "nextUpdate": "Mar",
-    "latestMonthly": {
-      "value": 20.3,
-      "period": "Aug 2026",
-      "asOf": "2026-10-28"
-    },
+    "latestMonthly": {"value":20.6,"period":"Sep 2026","asOf":"2026-11-28"},
     "rankHistoryNarrative": {
       "summary": "Hawaiʻi has generated a larger share of its electricity from renewables than the typical state throughout the two decades on record. Rank #22 reflects a handful of hydro- and wind-heavy states (Washington, Iowa, Oregon, South Dakota) that pull well ahead in absolute share. Hawaiʻi has kept improving but has not closed the gap with those leaders.",
       "mode": "learn",
@@ -2544,7 +2540,8 @@ const DASHBOARD_DATA = {
       "2018": 0.3906,
       "2020": 0.5535,
       "2022": 0.4063,
-      "2024": 0.5026
+      "2024": 0.5026,
+      "2026": 0.3696
     },
     "medianSeries": {
       "1980": 0.5741,
@@ -2569,7 +2566,8 @@ const DASHBOARD_DATA = {
       "2018": 0.5146,
       "2020": 0.6684,
       "2022": 0.4728,
-      "2024": 0.6466
+      "2024": 0.6466,
+      "2026": 0.4794
     },
     "policyLevers": "<ul class='cn-focus-list'><li><strong>Electoral competition</strong> · Research finds each additional competitive party or candidate increases participation by 3.5 to 6 percentage points <a href=\"https://link.springer.com/article/10.1007/s11109-022-09810-5\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; reforms such as open primaries or ranked-choice voting could raise effective competition <a href=\"https://apnews.com/article/b0db5c6a5c3f5e1745c9b9cc646126f5\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>.</li><li><strong>Access infrastructure</strong> · Colorado's all-mail voting increased participation roughly 8 percentage points, with the largest gains among low-propensity voters <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC9756790/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; Hawaiʻi adopted all-mail voting in 2020 but ranks #50, suggesting logistical reform alone does not overcome low motivation to vote when races are uncompetitive.</li><li><strong>Candidate entry and civic engagement</strong> · Matching-fund public financing and lower contribution thresholds in other jurisdictions have increased candidate entry <a href=\"https://uhero.hawaii.edu/wp-content/uploads/2023/02/Public-Campaign-Financing.pdf\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; MIT Election Lab notes automatic voter registration increases registration but does not reliably translate to higher participation without competitive elections <a href=\"https://electionlab.mit.edu/research/automatic-voter-registration\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>.</li></ul>",
     "nextUpdate": "Nov",
@@ -3130,7 +3128,8 @@ const DASHBOARD_DATA = {
       "2021": 45.52,
       "2022": 45.74,
       "2023": 45.12,
-      "2024": 45.42
+      "2024": 45.42,
+      "2025": 45.23
     },
     "medianSeries": {
       "2006": 44.8,
@@ -3150,7 +3149,8 @@ const DASHBOARD_DATA = {
       "2021": 46.9,
       "2022": 46.86,
       "2023": 46.595,
-      "2024": 46.575
+      "2024": 46.575,
+      "2025": 46.86
     },
     "policyLevers": "<ul class='cn-focus-list'><li><strong>Wage floor and worker bargaining</strong> · A higher minimum wage and broader union coverage both lift pay at the bottom and narrow the gap; Hawaiʻi's minimum wage is set to reach $18 an hour by 2028 <a href=\"https://labor.hawaii.gov/wsd/minimum-wage/\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>, and union membership in Hawaiʻi is among the highest in the nation <a href=\"https://www.bls.gov/news.release/union2.htm\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>.</li><li><strong>Tax credits and transfers</strong> · Refundable credits such as the Earned Income Tax Credit raise after-tax incomes at the bottom without lowering them at the top, a direct way to narrow the after-tax gap <a href=\"https://www.cbpp.org/research/federal-tax/the-earned-income-tax-credit\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>; Hawaiʻi made its state EITC refundable starting in tax year 2023 <a href=\"https://files.hawaii.gov/tax/stats/stats/act107_2017/act107_earnedincome_txcredit_2024.pdf\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>.</li><li><strong>Pathways to higher-wage work</strong> · Postsecondary access and sector-based training persistently raise participant earnings, and diversifying beyond tourism adds the mid- and high-wage jobs a service economy lacks <a href=\"https://www.mdrc.org/work/publications/sector-strategies-workforce-development\" target=\"_blank\" rel=\"noopener\" class=\"cn-cite\">↗</a>.</li></ul>",
     "nextUpdate": "Sep",
