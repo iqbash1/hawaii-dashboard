@@ -6,13 +6,13 @@
  "unit_label": "of road miles rated poor",
  "higher_is_better": false,
  "hawaii": {
-  "year": "2024",
-  "value": 15.47,
-  "display": "15.5%",
-  "rank": 47,
+  "year": "2025",
+  "value": 15.66,
+  "display": "15.7%",
+  "rank": 48,
   "of": 50
  },
- "median_50_states": 6.48,
+ "median_50_states": 6.31,
  "source": "FHWA Highway Statistics, Table HM-64",
  "page_url": "https://hawaiidashboard.org/c/road_poor_pct/",
  "json_url": "https://hawaiidashboard.org/json/road_poor_pct.json",
@@ -137,6 +137,11 @@
    "year": "2024",
    "value": 15.47,
    "display": "15.5%"
+  },
+  {
+   "year": "2025",
+   "value": 15.66,
+   "display": "15.7%"
   }
  ],
  "median_series": [
@@ -254,39 +259,44 @@
    "year": "2024",
    "value": 6.48,
    "display": "6.5%"
+  },
+  {
+   "year": "2025",
+   "value": 6.31,
+   "display": "6.3%"
   }
  ],
  "rankings": {
-  "year": "2024",
+  "year": "2025",
   "states": [
    {
     "rank": 1,
     "state": "Alabama",
-    "value": 2.12,
+    "value": 2.07,
     "display": "2.1%"
    },
    {
     "rank": 2,
     "state": "Georgia",
-    "value": 2.32,
+    "value": 2.27,
     "display": "2.3%"
    },
    {
     "rank": 3,
-    "state": "North Dakota",
-    "value": 2.44,
-    "display": "2.4%"
+    "state": "Wyoming",
+    "value": 2.49,
+    "display": "2.5%"
    },
    {
     "rank": 4,
-    "state": "Wyoming",
-    "value": 2.75,
-    "display": "2.8%"
+    "state": "North Dakota",
+    "value": 2.96,
+    "display": "3.0%"
    },
    {
     "rank": 5,
-    "state": "Nevada",
-    "value": 3.15,
+    "state": "Florida",
+    "value": 3.14,
     "display": "3.1%"
    },
    {
@@ -298,266 +308,266 @@
    {
     "rank": 7,
     "state": "Kansas",
-    "value": 3.45,
-    "display": "3.5%"
+    "value": 3.63,
+    "display": "3.6%"
    },
    {
     "rank": 8,
-    "state": "Florida",
-    "value": 3.58,
-    "display": "3.6%"
+    "state": "Kentucky",
+    "value": 3.79,
+    "display": "3.8%"
    },
    {
     "rank": 9,
     "state": "Utah",
-    "value": 3.78,
-    "display": "3.8%"
+    "value": 3.93,
+    "display": "3.9%"
    },
    {
     "rank": 10,
-    "state": "Kentucky",
-    "value": 3.81,
-    "display": "3.8%"
-   },
-   {
-    "rank": 11,
     "state": "Montana",
-    "value": 4.2,
+    "value": 4.24,
     "display": "4.2%"
    },
    {
-    "rank": 12,
+    "rank": 11,
     "state": "Minnesota",
+    "value": 4.27,
+    "display": "4.3%"
+   },
+   {
+    "rank": 12,
+    "state": "Idaho",
     "value": 4.28,
     "display": "4.3%"
    },
    {
     "rank": 13,
-    "state": "Delaware",
-    "value": 4.35,
-    "display": "4.3%"
+    "state": "Nevada",
+    "value": 4.43,
+    "display": "4.4%"
    },
    {
     "rank": 14,
-    "state": "Oregon",
-    "value": 4.53,
+    "state": "South Carolina",
+    "value": 4.46,
     "display": "4.5%"
    },
    {
     "rank": 15,
-    "state": "Indiana",
-    "value": 4.55,
+    "state": "Oregon",
+    "value": 4.52,
     "display": "4.5%"
    },
    {
     "rank": 16,
-    "state": "Virginia",
-    "value": 5.1,
-    "display": "5.1%"
+    "state": "Delaware",
+    "value": 4.82,
+    "display": "4.8%"
    },
    {
     "rank": 17,
-    "state": "Tennessee",
-    "value": 5.11,
-    "display": "5.1%"
+    "state": "North Carolina",
+    "value": 4.84,
+    "display": "4.8%"
    },
    {
     "rank": 18,
-    "state": "Idaho",
+    "state": "Arkansas",
+    "value": 5.02,
+    "display": "5.0%"
+   },
+   {
+    "rank": 19,
+    "state": "Maine",
     "value": 5.26,
     "display": "5.3%"
    },
    {
-    "rank": 19,
-    "state": "Vermont",
-    "value": 5.27,
-    "display": "5.3%"
-   },
-   {
     "rank": 20,
-    "state": "Arkansas",
-    "value": 5.4,
-    "display": "5.4%"
+    "state": "Virginia",
+    "value": 5.6,
+    "display": "5.6%"
    },
    {
     "rank": 21,
     "state": "Nebraska",
-    "value": 5.55,
-    "display": "5.5%"
+    "value": 5.83,
+    "display": "5.8%"
    },
    {
     "rank": 22,
     "state": "Texas",
-    "value": 5.71,
-    "display": "5.7%"
+    "value": 5.83,
+    "display": "5.8%"
    },
    {
     "rank": 23,
-    "state": "South Carolina",
-    "value": 6.01,
-    "display": "6.0%"
-   },
-   {
-    "rank": 24,
-    "state": "North Carolina",
-    "value": 6.14,
+    "state": "Vermont",
+    "value": 6.12,
     "display": "6.1%"
    },
    {
+    "rank": 24,
+    "state": "Indiana",
+    "value": 6.24,
+    "display": "6.2%"
+   },
+   {
     "rank": 25,
-    "state": "Missouri",
-    "value": 6.33,
+    "state": "Iowa",
+    "value": 6.3,
     "display": "6.3%"
    },
    {
     "rank": 26,
-    "state": "Maine",
-    "value": 6.64,
-    "display": "6.6%"
+    "state": "Tennessee",
+    "value": 6.33,
+    "display": "6.3%"
    },
    {
     "rank": 27,
-    "state": "Ohio",
-    "value": 7.06,
-    "display": "7.1%"
+    "state": "Oklahoma",
+    "value": 6.36,
+    "display": "6.4%"
    },
    {
     "rank": 28,
-    "state": "Michigan",
-    "value": 7.11,
-    "display": "7.1%"
+    "state": "New Hampshire",
+    "value": 6.38,
+    "display": "6.4%"
    },
    {
     "rank": 29,
-    "state": "Iowa",
-    "value": 7.39,
-    "display": "7.4%"
+    "state": "Missouri",
+    "value": 6.43,
+    "display": "6.4%"
    },
    {
     "rank": 30,
-    "state": "Oklahoma",
-    "value": 7.66,
-    "display": "7.7%"
+    "state": "Michigan",
+    "value": 6.92,
+    "display": "6.9%"
    },
    {
     "rank": 31,
-    "state": "West Virginia",
-    "value": 7.8,
-    "display": "7.8%"
+    "state": "Connecticut",
+    "value": 7.31,
+    "display": "7.3%"
    },
    {
     "rank": 32,
-    "state": "Maryland",
-    "value": 8.22,
-    "display": "8.2%"
+    "state": "Ohio",
+    "value": 7.36,
+    "display": "7.4%"
    },
    {
     "rank": 33,
-    "state": "Pennsylvania",
-    "value": 8.41,
-    "display": "8.4%"
+    "state": "West Virginia",
+    "value": 7.58,
+    "display": "7.6%"
    },
    {
     "rank": 34,
-    "state": "Connecticut",
-    "value": 8.58,
-    "display": "8.6%"
+    "state": "New Mexico",
+    "value": 7.89,
+    "display": "7.9%"
    },
    {
     "rank": 35,
-    "state": "New Hampshire",
-    "value": 8.65,
-    "display": "8.6%"
+    "state": "Illinois",
+    "value": 8.0,
+    "display": "8.0%"
    },
    {
     "rank": 36,
-    "state": "New York",
-    "value": 8.95,
-    "display": "8.9%"
+    "state": "Pennsylvania",
+    "value": 8.25,
+    "display": "8.2%"
    },
    {
     "rank": 37,
-    "state": "Illinois",
-    "value": 9.23,
-    "display": "9.2%"
+    "state": "Maryland",
+    "value": 8.48,
+    "display": "8.5%"
    },
    {
     "rank": 38,
-    "state": "Arizona",
-    "value": 9.36,
-    "display": "9.4%"
+    "state": "New York",
+    "value": 8.83,
+    "display": "8.8%"
    },
    {
     "rank": 39,
+    "state": "Colorado",
+    "value": 9.24,
+    "display": "9.2%"
+   },
+   {
+    "rank": 40,
+    "state": "Arizona",
+    "value": 9.25,
+    "display": "9.2%"
+   },
+   {
+    "rank": 41,
     "state": "Mississippi",
     "value": 9.36,
     "display": "9.4%"
    },
    {
-    "rank": 40,
-    "state": "Colorado",
-    "value": 9.43,
-    "display": "9.4%"
-   },
-   {
-    "rank": 41,
-    "state": "Washington",
-    "value": 10.5,
-    "display": "10.5%"
-   },
-   {
     "rank": 42,
-    "state": "Alaska",
-    "value": 10.98,
-    "display": "11.0%"
+    "state": "Washington",
+    "value": 10.37,
+    "display": "10.4%"
    },
    {
     "rank": 43,
-    "state": "New Mexico",
-    "value": 12.05,
-    "display": "12.0%"
+    "state": "Alaska",
+    "value": 11.26,
+    "display": "11.3%"
    },
    {
     "rank": 44,
     "state": "Louisiana",
-    "value": 12.55,
-    "display": "12.6%"
+    "value": 13.26,
+    "display": "13.3%"
    },
    {
     "rank": 45,
-    "state": "Wisconsin",
-    "value": 12.73,
-    "display": "12.7%"
+    "state": "New Jersey",
+    "value": 13.86,
+    "display": "13.9%"
    },
    {
     "rank": 46,
-    "state": "New Jersey",
-    "value": 13.46,
-    "display": "13.5%"
+    "state": "Wisconsin",
+    "value": 15.1,
+    "display": "15.1%"
    },
    {
     "rank": 47,
-    "state": "Hawaiʻi",
-    "value": 15.47,
-    "display": "15.5%"
+    "state": "California",
+    "value": 15.28,
+    "display": "15.3%"
    },
    {
     "rank": 48,
-    "state": "California",
-    "value": 17.61,
-    "display": "17.6%"
+    "state": "Hawaiʻi",
+    "value": 15.66,
+    "display": "15.7%"
    },
    {
     "rank": 49,
     "state": "Massachusetts",
-    "value": 18.5,
-    "display": "18.5%"
+    "value": 17.83,
+    "display": "17.8%"
    },
    {
     "rank": 50,
     "state": "Rhode Island",
-    "value": 24.28,
-    "display": "24.3%"
+    "value": 21.81,
+    "display": "21.8%"
    }
   ]
  },

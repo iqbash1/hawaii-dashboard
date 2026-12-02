@@ -7,12 +7,12 @@
  "higher_is_better": false,
  "hawaii": {
   "year": "2025",
-  "value": 1681.9,
+  "value": 1682,
   "display": "1,682 per 100K",
   "rank": 35,
   "of": 50
  },
- "median_50_states": 1469.6,
+ "median_50_states": 1469.8,
  "source": "FBI Crime Data Explorer",
  "page_url": "https://hawaiidashboard.org/c/property_crime_rate/",
  "json_url": "https://hawaiidashboard.org/json/property_crime_rate.json",
@@ -350,7 +350,7 @@
   },
   {
    "year": "2025",
-   "value": 1681.9,
+   "value": 1682,
    "display": "1,682 per 100K"
   }
  ],
@@ -662,27 +662,27 @@
   },
   {
    "year": "2021",
-   "value": 1616.25,
+   "value": 1616.3,
    "display": "1,616 per 100K"
   },
   {
    "year": "2022",
-   "value": 1857.75,
+   "value": 1857.8,
    "display": "1,858 per 100K"
   },
   {
    "year": "2023",
-   "value": 1812.95,
+   "value": 1813.1,
    "display": "1,813 per 100K"
   },
   {
    "year": "2024",
-   "value": 1692.8,
+   "value": 1692.95,
    "display": "1,693 per 100K"
   },
   {
    "year": "2025",
-   "value": 1469.6,
+   "value": 1469.8,
    "display": "1,470 per 100K"
   }
  ],
@@ -692,8 +692,8 @@
    {
     "rank": 1,
     "state": "Idaho",
-    "value": 624.5,
-    "display": "624 per 100K"
+    "value": 624.8,
+    "display": "625 per 100K"
    },
    {
     "rank": 2,
@@ -704,67 +704,67 @@
    {
     "rank": 3,
     "state": "Rhode Island",
-    "value": 921.6,
-    "display": "922 per 100K"
+    "value": 918.4,
+    "display": "918 per 100K"
    },
    {
     "rank": 4,
     "state": "Maine",
-    "value": 960.9,
+    "value": 961.2,
     "display": "961 per 100K"
    },
    {
     "rank": 5,
     "state": "Wisconsin",
-    "value": 1032.7,
-    "display": "1,033 per 100K"
+    "value": 1035.6,
+    "display": "1,036 per 100K"
    },
    {
     "rank": 6,
     "state": "Massachusetts",
-    "value": 1036.5,
-    "display": "1,036 per 100K"
+    "value": 1037.5,
+    "display": "1,038 per 100K"
    },
    {
     "rank": 7,
     "state": "Florida",
-    "value": 1073.8,
-    "display": "1,074 per 100K"
+    "value": 1072.8,
+    "display": "1,073 per 100K"
    },
    {
     "rank": 8,
     "state": "West Virginia",
-    "value": 1085.2,
-    "display": "1,085 per 100K"
+    "value": 1083.8,
+    "display": "1,084 per 100K"
    },
    {
     "rank": 9,
     "state": "Wyoming",
-    "value": 1099.2,
-    "display": "1,099 per 100K"
+    "value": 1099.6,
+    "display": "1,100 per 100K"
    },
    {
     "rank": 10,
     "state": "Connecticut",
-    "value": 1159.6,
+    "value": 1160.1,
     "display": "1,160 per 100K"
    },
    {
     "rank": 11,
     "state": "Iowa",
-    "value": 1205.2,
+    "value": 1204.8,
     "display": "1,205 per 100K"
    },
    {
     "rank": 12,
     "state": "Indiana",
-    "value": 1248.7,
-    "display": "1,249 per 100K"
+    "value": 1242.8,
+    "display": "1,243 per 100K"
    },
    {
     "rank": 13,
     "state": "New Jersey",
-    "value": 1267.3,
+    "value": 1267.1,
     "display": "1,267 per 100K"
    },
    {
@@ -776,44 +776,44 @@
    {
     "rank": 15,
     "state": "Michigan",
-    "value": 1300,
-    "display": "1,300 per 100K"
+    "value": 1299.1,
+    "display": "1,299 per 100K"
    },
    {
     "rank": 16,
     "state": "Mississippi",
-    "value": 1314.8,
+    "value": 1314.9,
     "display": "1,315 per 100K"
    },
    {
     "rank": 17,
     "state": "Utah",
-    "value": 1319.1,
+    "value": 1318.6,
     "display": "1,319 per 100K"
    },
    {
     "rank": 18,
     "state": "Pennsylvania",
-    "value": 1360.2,
-    "display": "1,360 per 100K"
+    "value": 1347.9,
+    "display": "1,348 per 100K"
    },
    {
     "rank": 19,
     "state": "Virginia",
-    "value": 1394.7,
-    "display": "1,395 per 100K"
+    "value": 1395.6,
+    "display": "1,396 per 100K"
    },
    {
     "rank": 20,
     "state": "Nebraska",
-    "value": 1403.5,
-    "display": "1,404 per 100K"
+    "value": 1404.8,
+    "display": "1,405 per 100K"
    },
    {
     "rank": 21,
     "state": "Georgia",
-    "value": 1412.5,
-    "display": "1,412 per 100K"
+    "value": 1415.2,
+    "display": "1,415 per 100K"
    },
    {
     "rank": 22,
@@ -824,14 +824,14 @@
    {
     "rank": 23,
     "state": "Minnesota",
-    "value": 1429.8,
+    "value": 1430.2,
     "display": "1,430 per 100K"
    },
    {
     "rank": 24,
     "state": "Vermont",
-    "value": 1446.2,
-    "display": "1,446 per 100K"
+    "value": 1447.7,
+    "display": "1,448 per 100K"
    },
    {
     "rank": 25,
@@ -842,68 +842,68 @@
    {
     "rank": 26,
     "state": "Ohio",
-    "value": 1471.1,
-    "display": "1,471 per 100K"
+    "value": 1471.5,
+    "display": "1,472 per 100K"
    },
    {
     "rank": 27,
     "state": "North Dakota",
-    "value": 1494.9,
+    "value": 1495.3,
     "display": "1,495 per 100K"
    },
    {
     "rank": 28,
     "state": "Alabama",
-    "value": 1501.7,
+    "value": 1502.3,
     "display": "1,502 per 100K"
    },
    {
     "rank": 29,
     "state": "Arizona",
-    "value": 1542.6,
-    "display": "1,543 per 100K"
+    "value": 1545.4,
+    "display": "1,545 per 100K"
    },
    {
     "rank": 30,
     "state": "Illinois",
-    "value": 1556.3,
+    "value": 1556.5,
     "display": "1,556 per 100K"
    },
    {
     "rank": 31,
     "state": "New York",
-    "value": 1565.6,
+    "value": 1566.4,
     "display": "1,566 per 100K"
    },
    {
     "rank": 32,
     "state": "Delaware",
-    "value": 1585.5,
+    "value": 1586.5,
     "display": "1,586 per 100K"
    },
    {
     "rank": 33,
     "state": "Tennessee",
-    "value": 1662.1,
-    "display": "1,662 per 100K"
+    "value": 1662.6,
+    "display": "1,663 per 100K"
    },
    {
     "rank": 34,
     "state": "Arkansas",
-    "value": 1669.6,
+    "value": 1669.9,
     "display": "1,670 per 100K"
    },
    {
     "rank": 35,
     "state": "Hawaiʻi",
-    "value": 1681.9,
+    "value": 1682,
     "display": "1,682 per 100K"
    },
    {
     "rank": 36,
     "state": "Missouri",
-    "value": 1689.5,
-    "display": "1,690 per 100K"
+    "value": 1688,
+    "display": "1,688 per 100K"
    },
    {
     "rank": 37,
@@ -914,44 +914,44 @@
    {
     "rank": 38,
     "state": "Texas",
-    "value": 1808.8,
+    "value": 1809.3,
     "display": "1,809 per 100K"
    },
    {
     "rank": 39,
     "state": "North Carolina",
-    "value": 1815,
+    "value": 1815.2,
     "display": "1,815 per 100K"
    },
    {
     "rank": 40,
     "state": "California",
-    "value": 1822.3,
-    "display": "1,822 per 100K"
+    "value": 1823.3,
+    "display": "1,823 per 100K"
    },
    {
     "rank": 41,
     "state": "Oklahoma",
-    "value": 1840.3,
-    "display": "1,840 per 100K"
+    "value": 1841.2,
+    "display": "1,841 per 100K"
    },
    {
     "rank": 42,
     "state": "Maryland",
-    "value": 1852.7,
-    "display": "1,853 per 100K"
+    "value": 1854.1,
+    "display": "1,854 per 100K"
    },
    {
     "rank": 43,
     "state": "Louisiana",
-    "value": 1860.2,
-    "display": "1,860 per 100K"
+    "value": 1861.1,
+    "display": "1,861 per 100K"
    },
    {
     "rank": 44,
     "state": "Kansas",
-    "value": 1923.6,
-    "display": "1,924 per 100K"
+    "value": 1926.7,
+    "display": "1,927 per 100K"
    },
    {
     "rank": 45,
@@ -962,32 +962,32 @@
    {
     "rank": 46,
     "state": "Washington",
-    "value": 2017.9,
+    "value": 2018.3,
     "display": "2,018 per 100K"
    },
    {
     "rank": 47,
     "state": "Nevada",
-    "value": 2029.4,
-    "display": "2,029 per 100K"
+    "value": 2029.8,
+    "display": "2,030 per 100K"
    },
    {
     "rank": 48,
     "state": "Oregon",
-    "value": 2184.2,
-    "display": "2,184 per 100K"
+    "value": 2187.4,
+    "display": "2,187 per 100K"
    },
    {
     "rank": 49,
     "state": "Colorado",
-    "value": 2235.3,
-    "display": "2,235 per 100K"
+    "value": 2236.7,
+    "display": "2,237 per 100K"
    },
    {
     "rank": 50,
     "state": "New Mexico",
-    "value": 2363.8,
-    "display": "2,364 per 100K"
+    "value": 2362.1,
+    "display": "2,362 per 100K"
    }
   ]
  },
