@@ -22,6 +22,11 @@ name: Daily question email
 #
 # Secrets: RESEND_API_KEY, RESEND_SEGMENT_ID, RESEND_BETA_SEGMENT_ID, MAIL_TO
 
+# Runs the Cloudflare cron starts are titled "Daily question email (cron,
+# token expires YYYY-MM-DD)": the weekly health check reads those titles to
+# prove the cron still fires and to warn before its token expires.
+run-name: ${{ inputs.cron_token_expires && format('Daily question email (cron, token expires {0})', inputs.cron_token_expires) || 'Daily question email' }}
+
 on:
   schedule:
     - cron: '0 11 * * *'
@@ -31,6 +36,10 @@ on:
         description: 'Send immediately instead of scheduling for 06:00 HST'
         type: boolean
         default: false
+      cron_token_expires:
+        description: 'Set by the Cloudflare cron (worker-cron.mjs); leave empty when running by hand'
+        type: string
+        default: ''
 
 permissions:
   contents: read

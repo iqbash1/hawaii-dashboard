@@ -119,3 +119,24 @@ describe('resend() retry policy', () => {
         assert.equal(calls, 3);
     });
 });
+
+describe('dispatchStatus', () => {
+    const run = (createdAt, expires) => ({ createdAt, displayTitle: expires ? `Daily question email (cron, token expires ${expires})` : 'Daily question email' });
+    it('is green when the cron ran within 26 hours and the token has time left', () => {
+        assert.equal(mon.dispatchStatus([run('2026-09-14T13:00:00Z', '2027-09-01')], NOW).status, 'green');
+        assert.equal(mon.dispatchStatus([run('2026-09-14T13:00:00Z', 'never')], NOW).status, 'green');
+    });
+    it('is red when the cron has not started a run for over 26 hours', () => {
+        const r = mon.dispatchStatus([run('2026-09-12T13:00:00Z', '2027-09-01')], NOW);
+        assert.equal(r.status, 'red');
+        assert.match(r.detail, /since 2026-09-12/);
+        assert.equal(mon.dispatchStatus([], NOW).status, 'red');
+    });
+    it('does not let a hand-started run mask a dead cron', () => {
+        assert.equal(mon.dispatchStatus([run('2026-09-14T15:00:00Z'), run('2026-09-10T13:00:00Z', '2027-09-01')], NOW).status, 'red');
+    });
+    it('warns two weeks before the token expires and is red once it has', () => {
+        assert.equal(mon.dispatchStatus([run('2026-09-14T13:00:00Z', '2026-09-25')], NOW).status, 'yellow');
+        assert.equal(mon.dispatchStatus([run('2026-09-14T13:00:00Z', '2026-09-13')], NOW).status, 'red');
+    });
+});

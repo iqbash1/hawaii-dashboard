@@ -4,7 +4,8 @@
 // (scripts/ga4-hawaii-report.js). Talks to Resend through the same
 // helper the senders use; needs RESEND_API_KEY and RESEND_SEGMENT_ID.
 //
-// The pure functions (readerStats, dailyEmailStatus, postEmailStatus) take
+// The pure functions (readerStats, dailyEmailStatus, postEmailStatus,
+// dispatchStatus) take
 // plain data so tests/email-monitor.test.js can exercise every verdict.
 'use strict';
 
@@ -76,6 +77,40 @@ function postEmailStatus(posts, broadcasts, now = Date.now()) {
 }
 
 /**
+ * Is the Cloudflare cron still starting the daily workflow, and how long has
+ * its GitHub token got? `runs` are workflow_dispatch runs of
+ * qotd-daily-email.yml ({ displayTitle, createdAt }); the cron's runs are
+ * titled "... (cron, token expires YYYY-MM-DD|never)" (worker-cron.mjs).
+ * Hand-started runs carry no such title, so they cannot mask a dead cron:
+ * the first token expired on 2026-12-03 and GitHub's late backup schedule
+ * kept emails trickling out, so nothing flagged it for four days.
+ */
+function dispatchStatus(runs, now = Date.now()) {
+    const cron = runs
+        .map(r => ({ at: Date.parse(r.createdAt), m: /\(cron, token expires (\d{4}-\d{2}-\d{2}|never)\)/.exec(r.displayTitle || '') }))
+        .filter(r => r.m && r.at)
+        .sort((a, b) => b.at - a.at);
+    if (!cron.length || now - cron[0].at > 26 * 3600000) {
+        const since = cron.length ? ` since ${new Date(cron[0].at).toISOString().slice(0, 10)}` : '';
+        return { status: 'red', detail: `Cloudflare cron has not started the daily email${since}: check the Worker's GITHUB_DISPATCH_TOKEN` };
+    }
+    const expires = cron[0].m[1];
+    if (expires === 'never') return { status: 'green', detail: 'cron on time (token never expires)' };
+    const daysLeft = Math.floor((Date.parse(expires) - now) / DAY);
+    if (daysLeft < 0) return { status: 'red', detail: `cron token expired ${expires}` };
+    if (daysLeft <= 14) return { status: 'yellow', detail: `cron token expires ${expires} (${daysLeft} days): renew GITHUB_DISPATCH_TOKEN` };
+    return { status: 'green', detail: `cron on time (token expires ${expires})` };
+}
+
+/** workflow_dispatch runs of the daily workflow, via gh; null when gh is unavailable. */
+function listDispatchRuns() {
+    const r = require('child_process').spawnSync('gh', ['run', 'list', '--workflow', 'qotd-daily-email.yml', '--event', 'workflow_dispatch',
+        '--limit', '20', '--json', 'displayTitle,createdAt'], { encoding: 'utf8' });
+    if (r.status !== 0) return null;
+    try { return JSON.parse(r.stdout); } catch { return null; }
+}
+
+/**
  * GET /api/subscribe, which the Worker answers 405 (it is POST-only). Returns
  * the status code, or null when the route could not be reached at all.
  *
@@ -105,12 +140,15 @@ async function subscriptionHealth() {
     const daily = dailyEmailStatus(broadcasts, todayHst);
     const post = postEmailStatus(posts, broadcasts);
     const signup = await probeSignupRoute();
+    const runs = listDispatchRuns();
 
     const parts = [];
     const worst = [];
     if (domain !== 'verified') { parts.push(`domain ${domain}`); worst.push('red'); } else parts.push('domain verified');
     parts.push(`${readers.active} active reader${readers.active === 1 ? '' : 's'} (${readers.newLast7} new this week, ${readers.unsubscribed} unsubscribed)`);
     parts.push(daily.detail); worst.push(daily.status);
+    if (runs === null) { parts.push('cron dispatch not checked (gh unavailable)'); worst.push('yellow'); }
+    else { const d = dispatchStatus(runs); parts.push(d.detail); worst.push(d.status); }
     parts.push(post.detail); worst.push(post.status);
     if (signup === null) { parts.push('signup route unreachable from here, not checked'); worst.push('yellow'); }
     else if (signup !== 405) { parts.push(`signup route answered ${signup} instead of 405`); worst.push('red'); }
@@ -119,7 +157,7 @@ async function subscriptionHealth() {
     return { status, detail: parts.join(' · '), readers };
 }
 
-module.exports = { EMAIL_SINCE, listSegmentContacts, listBroadcasts, domainStatus, readerStats, dailyEmailStatus, postEmailStatus, subscriptionHealth };
+module.exports = { EMAIL_SINCE, listSegmentContacts, listBroadcasts, domainStatus, readerStats, dailyEmailStatus, postEmailStatus, dispatchStatus, subscriptionHealth };
 
 if (require.main === module) {
     subscriptionHealth().then(r => { console.log(r); }).catch(err => { console.error(err.message || err); process.exit(1); });
