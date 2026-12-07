@@ -22,15 +22,15 @@ Latest Hawaiʻi figure and 50-state rank for each metric, regenerated from the d
    Page: https://hawaiidashboard.org/c/property_crime_rate/ | State CSV: https://hawaiidashboard.org/data/property_crime_rate_state.csv
 3. **Primary Care Physicians (civilian)**: Hawaiʻi 92 per 100K in 2023, ranked #7 of 50 states (#1 = best). Non-federal primary care doctors (MDs and DOs) per 100,000 civilians, counting all primary care specialties. Source: HRSA Area Health Resource File.
    Page: https://hawaiidashboard.org/c/pcp_per_100k/ | State CSV: https://hawaiidashboard.org/data/pcp_per_100k_state.csv
-4. **Uninsured Rate**: Hawaiʻi 3.5% in 2024, second-lowest in the nation (#2 of 50 states, #1 = best). Share of residents under 65 with no health insurance coverage of any kind. Source: Census ACS / KFF.
+4. **Uninsured Rate**: Hawaiʻi 4.1% in 2025, third-lowest in the nation (#3 of 50 states, #1 = best). Share of residents under 65 with no health insurance coverage of any kind. Source: Census ACS / KFF.
    Page: https://hawaiidashboard.org/c/uninsured_rate/ | State CSV: https://hawaiidashboard.org/data/uninsured_rate_state.csv | County CSV: https://hawaiidashboard.org/data/uninsured_rate_county.csv
 5. **Suicide Rate**: Hawaiʻi 14 per 100K in 2024, ranked #11 of 50 states (#1 = best). Death rate for intentional self-harm per 100,000 residents, age-adjusted so states with different age distributions can be compared fairly. Source: CDC NCHS, National Vital Statistics System.
    Page: https://hawaiidashboard.org/c/suicide_rate/ | State CSV: https://hawaiidashboard.org/data/suicide_rate_state.csv
 
 ### Affordability
-6. **Renter Housing Cost Burden**: Hawaiʻi 55.0% in 2024, fourth-highest in the nation (#47 of 50 states, #1 = best). Share of renter households paying 30% or more of income on gross rent, the federal affordability threshold. Source: Census ACS. Also shown: Renters paying 50%+ of income on housing (severely burdened).
+6. **Renter Housing Cost Burden**: Hawaiʻi 55.1% in 2025, fourth-highest in the nation (#47 of 50 states, #1 = best). Share of renter households paying 30% or more of income on gross rent, the federal affordability threshold. Source: Census ACS. Also shown: Renters paying 50%+ of income on housing (severely burdened).
    Page: https://hawaiidashboard.org/c/renter_cost_burden_pct/ | State CSV: https://hawaiidashboard.org/data/renter_cost_burden_pct_state.csv | County CSV: https://hawaiidashboard.org/data/renter_cost_burden_pct_county.csv
-7. **Home Price-to-Income Ratio**: Hawaiʻi 8.7× in 2024, highest in the nation (#50 of 50 states, #1 = best). Median home value divided by median household income; a higher ratio means homes cost more relative to what residents earn. Source: Census ACS.
+7. **Home Price-to-Income Ratio**: Hawaiʻi 8.6× in 2025, highest in the nation (#50 of 50 states, #1 = best). Median home value divided by median household income; a higher ratio means homes cost more relative to what residents earn. Source: Census ACS.
    Page: https://hawaiidashboard.org/c/home_price_to_income/ | State CSV: https://hawaiidashboard.org/data/home_price_to_income_state.csv | County CSV: https://hawaiidashboard.org/data/home_price_to_income_county.csv
 8. **Homelessness**: Hawaiʻi 28.2 per 10K in 2025, third-highest in the nation (#48 of 50 states, #1 = best). One-night count of people sleeping outdoors, in vehicles, or in places not meant for habitation, per 10,000 residents. Source: HUD PIT Count. Also shown: All homeless (sheltered + unsheltered combined).
    Page: https://hawaiidashboard.org/c/unsheltered_homeless_rate/ | State CSV: https://hawaiidashboard.org/data/unsheltered_homeless_rate_state.csv
@@ -48,7 +48,7 @@ Latest Hawaiʻi figure and 50-state rank for each metric, regenerated from the d
    Page: https://hawaiidashboard.org/c/labor_productivity/ | State CSV: https://hawaiidashboard.org/data/labor_productivity_state.csv
 14. **Per Capita Income (real)**: Hawaiʻi $52K in 2024, fifth-lowest in the nation (#46 of 50 states, #1 = best). Total personal income per resident in constant 2017 dollars, adjusted for both regional price differences and national inflation so states and years can be compared on equal footing. Source: BEA.
    Page: https://hawaiidashboard.org/c/real_per_capita_income/ | State CSV: https://hawaiidashboard.org/data/real_per_capita_income_state.csv | County CSV: https://hawaiidashboard.org/data/real_per_capita_income_county.csv
-15. **Income Inequality**: Hawaiʻi 45.4 in 2024, ranked #12 of 50 states (#1 = best). How evenly household income is spread, measured by the Gini index on a 0-to-100 scale. 0 would mean every household earns exactly the same; 100 would mean a single household earns everything. A higher number means a wider gap between the top and bottom earners. Source: Census ACS.
+15. **Income Inequality**: Hawaiʻi 45.2 in 2025, ranked #11 of 50 states (#1 = best). How evenly household income is spread, measured by the Gini index on a 0-to-100 scale. 0 would mean every household earns exactly the same; 100 would mean a single household earns everything. A higher number means a wider gap between the top and bottom earners. Source: Census ACS.
    Page: https://hawaiidashboard.org/c/gini_index/ | State CSV: https://hawaiidashboard.org/data/gini_index_state.csv
 16. **New Business Entry Rate**: Hawaiʻi 9.2% in 2023, ranked #37 of 50 states (#1 = best). Share of all business establishments in the state that opened in the past year, measuring the pace of new business formation. Source: Census Business Dynamics Statistics.
    Page: https://hawaiidashboard.org/c/estabs_entry_rate/ | State CSV: https://hawaiidashboard.org/data/estabs_entry_rate_state.csv | County CSV: https://hawaiidashboard.org/data/estabs_entry_rate_county.csv
@@ -62,19 +62,19 @@ Latest Hawaiʻi figure and 50-state rank for each metric, regenerated from the d
    Page: https://hawaiidashboard.org/c/naep_reading_8/ | State CSV: https://hawaiidashboard.org/data/naep_reading_8_state.csv
 20. **High School Graduation Rate**: Hawaiʻi 86.0% in 2022, ranked #29 of 48 states (#1 = best). Share of 9th-graders who earn a regular diploma within four years, adjusted for students who transfer in or out. Source: NCES.
    Page: https://hawaiidashboard.org/c/acgr/ | State CSV: https://hawaiidashboard.org/data/acgr_state.csv
-21. **Adults with Bachelor’s Degree+**: Hawaiʻi 37.8% in 2024, ranked #17 of 50 states (#1 = best). Share of adults age 25 and older who hold a bachelor’s degree or higher. Source: Census ACS / FRED.
+21. **Adults with Bachelor’s Degree+**: Hawaiʻi 38.9% in 2025, ranked #16 of 50 states (#1 = best). Share of adults age 25 and older who hold a bachelor’s degree or higher. Source: Census ACS / FRED.
    Page: https://hawaiidashboard.org/c/ba_or_higher_pct/ | State CSV: https://hawaiidashboard.org/data/ba_or_higher_pct_state.csv | County CSV: https://hawaiidashboard.org/data/ba_or_higher_pct_county.csv
 
 ### Infrastructure & Trust
-22. **Roads in Poor Condition**: Hawaiʻi 15.5% in 2024, fourth-highest in the nation (#47 of 50 states, #1 = best). Share of public road miles rated poor based on ride quality measured by the International Roughness Index. Source: FHWA Highway Statistics, Table HM-64. Also shown: Roads rated Poor + Acceptable combined (IRI > 95).
+22. **Roads in Poor Condition**: Hawaiʻi 15.7% in 2025, third-highest in the nation (#48 of 50 states, #1 = best). Share of public road miles rated poor based on ride quality measured by the International Roughness Index. Source: FHWA Highway Statistics, Table HM-64. Also shown: Roads rated Poor + Acceptable combined (IRI > 95).
    Page: https://hawaiidashboard.org/c/road_poor_pct/ | State CSV: https://hawaiidashboard.org/data/road_poor_pct_state.csv
-23. **Households with Broadband**: Hawaiʻi 93.0% in 2024, ranked #21 of 50 states (#1 = best). Share of households with a fixed broadband internet subscription, including cable, fiber, DSL, or fixed wireless. Source: Census ACS.
+23. **Households with Broadband**: Hawaiʻi 94.5% in 2025, ranked #16 of 50 states (#1 = best). Share of households with a fixed broadband internet subscription, including cable, fiber, DSL, or fixed wireless. Source: Census ACS.
    Page: https://hawaiidashboard.org/c/broadband_subscription_pct/ | State CSV: https://hawaiidashboard.org/data/broadband_subscription_pct_state.csv | County CSV: https://hawaiidashboard.org/data/broadband_subscription_pct_county.csv
 24. **Electricity from Renewables**: Hawaiʻi 21.7% in 2025, ranked #23 of 50 states (#1 = best). Share of in-state electricity generation from renewable sources, including wind, solar, hydro, geothermal, and biomass. Source: EIA.
    Page: https://hawaiidashboard.org/c/renewables_share_gen/ | State CSV: https://hawaiidashboard.org/data/renewables_share_gen_state.csv
 25. **Rainy Day Fund**: Hawaiʻi 14.4% in 2025, ranked #22 of 50 states (#1 = best). State rainy-day savings balance as a percent of annual general fund spending, as self-reported by states to NASBO. Source: NASBO Fiscal Survey.
    Page: https://hawaiidashboard.org/c/rainy_day_fund_pct/ | State CSV: https://hawaiidashboard.org/data/rainy_day_fund_pct_state.csv
-26. **Voter Participation Rate**: Hawaiʻi 50.3% in 2024, lowest in the nation (#50 of 50 states, #1 = best). Share of eligible voters (citizens age 18+, excluding those barred from voting) who cast a ballot in the general election. Source: US Elections Project.
+26. **Voter Participation Rate**: Hawaiʻi 37.0% in 2026, second-lowest in the nation (#49 of 50 states, #1 = best). Share of eligible voters (citizens age 18+, excluding those barred from voting) who cast a ballot in the general election. Source: US Elections Project.
    Page: https://hawaiidashboard.org/c/voter_participation_rate/ | State CSV: https://hawaiidashboard.org/data/voter_participation_rate_state.csv
 27. **Net Migration**: Hawaiʻi -61.9 per 10K in 2025, second-lowest in the nation (#49 of 50 states, #1 = best). Net inflow of U.S. residents moving from other states, per 10,000 residents; positive means more arrivals than departures. Source: Census PEP.
    Page: https://hawaiidashboard.org/c/net_domestic_migration_rate/ | State CSV: https://hawaiidashboard.org/data/net_domestic_migration_rate_state.csv | County CSV: https://hawaiidashboard.org/data/net_domestic_migration_rate_county.csv

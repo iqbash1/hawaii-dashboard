@@ -1041,6 +1041,34 @@ function auditCountySuperlatives(slug, metric, field, text) {
             const claim = sm[0].slice(0, 80);
             if (!subj) { skipNew({ slug, field, check: 'county-superlative', claim, note: 'no subject county' }); continue; }
             const ds = pickDataset(datasets, sentence);
+            // "Honolulu usually has the lowest X among the four counties" is a
+            // share-of-years claim, not a latest-year one (same rule as 6c).
+            const qm = sentence.slice(Math.max(0, sm.index - 40), sm.index)
+                .match(/\b(consistently|typically|usually|generally|often)\b(?:\s+\S+){0,3}\s*$/i);
+            if (qm && !yearInPhrase && !/surge|spike|jump|increase|gain|rise|drop|decline|fall/.test(noun)) {
+                const qualifier = qm[1].toLowerCase();
+                const mode1 = word === 'worst' || word === 'weakest' ? (GOOD_EXTREME[metric.goodDirection] === 'max' ? 'min' : 'max')
+                    : word === 'best' || word === 'strongest' || word === 'most affordable' ? GOOD_EXTREME[metric.goodDirection]
+                    : word === 'highest' || word === 'largest' ? 'max' : 'min';
+                let hit = 0, n = 0;
+                for (const y of dsYears(ds, subj.county)) {
+                    const vals = {};
+                    for (const c of ds.counties) { const v = dsVal(ds, c, y); if (v != null) vals[c] = v; }
+                    if (Object.keys(vals).length < 3 || vals[subj.county] == null) continue;
+                    const target = extremeOf(Object.values(vals), mode1);
+                    n++;
+                    if (Math.abs(vals[subj.county] - target) <= Math.abs(target) * 0.005 + 1e-9) hit++;
+                }
+                if (n < 4) { skipNew({ slug, field, check: 'county-superlative', claim, note: 'too few comparable years' }); continue; }
+                const need = qualifier === 'often' ? 0.25 : 0.5;
+                recordNew(hit / n > need, {
+                    slug, field, check: 'county-superlative', claim: `${subj.county}: ${claim}`,
+                    expected: `${word} in ${hit}/${n} years (needs >${Math.round(need * 100)}% for "${qualifier}")`,
+                    found: `${qualifier} ${word}`,
+                });
+                supSeen.add(`${subj.county}|${word}`);
+                continue;
+            }
             const yc = yearInPhrase || (nearestBefore(years, sm.index) || {}).year || dsLatestYear(ds, subj.county);
             const straightM = sentence.match(/for (two|three|four|five) straight years/i);
             const spanN = straightM ? { two: 2, three: 3, four: 4, five: 5 }[straightM[1].toLowerCase()] : 1;
@@ -1092,7 +1120,7 @@ function auditCountySuperlatives(slug, metric, field, text) {
         // the four counties" tail: "consistently posts the lowest X",
         // "has the highest Y", "Kauaʻi the lowest in recent data",
         // "overtaken Honolulu for the highest", "largest 2022 surge".
-        const sup2Re = /\b(consistently|typically|usually|generally|often)?\s*(?:posts?|posted|records?|recorded|shows?|showed|saw|carries|has(?:\s+overtaken\s+[\w\sʻ'’‘]{0,20}?for)?|holds?|held|leads|the)\s+(?:the\s+)?(?:state[ʻ'’‘]s\s+)?(highest|lowest|weakest|strongest|largest|smallest|most affordable)\b(?:\s+((?:19|20)\d{2}))?\s*(\w*)/gi;
+        const sup2Re = /\b(consistently|typically|usually|generally|often)?\s*(?:posts?|posted|records?|recorded|shows?|showed|saw|carries|has(?:\s+overtaken\s+[\w\sʻ'’‘]{0,20}?for)?|holds?|held|leads|the)\s+(?:the\s+)?(?:state[ʻ'’‘]s\s+)?(highest|lowest|weakest|strongest|largest|smallest|most affordable)\b(?:\s+(?:in\s+)?((?:19|20)\d{2}))?\s*(\w*)/gi;
         let hm;
         while ((hm = sup2Re.exec(sentence)) !== null) {
             const pre = sentence.slice(Math.max(0, hm.index - 20), hm.index);

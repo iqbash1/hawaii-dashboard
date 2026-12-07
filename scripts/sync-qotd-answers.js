@@ -38,6 +38,11 @@
  * any other state") is re-tested against the live ranking, so a rank shift
  * that falsifies the CLAIM (not just the answer) cannot ship silently
  * either. See findRankFlips().
+ *
+ * Comparison truth (V1/V2 vs the median, V7 vs a named state) is checked
+ * too: the answer states both numbers and the claim states a direction
+ * (more/higher vs fewer/lower), so a refresh that crosses the two over is
+ * caught. See findComparisonFlips().
  */
 
 const fs = require('fs');
@@ -373,6 +378,30 @@ function parseRankAssertion(claim) {
 }
 
 /** Questions whose claim asserts a rank the data no longer supports. */
+// Comparison truth: q061 ("More of Hawaiʻi's roads are in poor condition than
+// California's", false) had its answer rewritten to "15.7% versus California
+// at 15.3%" in the November 2026 refresh while `correct` kept the old verdict.
+// Claims with no direction word, or both, are left to a human.
+const MORE_RE = /\b(more|higher|high|greater|larger|bigger|above)\b/i;
+const LESS_RE = /\b(fewer|less|lower|low|smaller|below)\b/i;
+const CMP_RE = /^In\s+\d{4}(?:-\d{4})?,\s+\D*?(-?\d[\d,]*(?:\.\d+)?)[\s\S]*?\bversus\b\D*?(-?\d[\d,]*(?:\.\d+)?)/i;
+function findComparisonFlips() {
+    const flips = [];
+    for (const q of QOTD_QUESTIONS) {
+        if (!['V1', 'V2', 'V7'].includes(q.variant) || typeof q.correct !== 'boolean') continue;
+        const more = MORE_RE.test(q.claim || ''), less = LESS_RE.test(q.claim || '');
+        const m = (q.answer || '').match(CMP_RE);
+        if (more === less || !m) continue;
+        const hi = parseFloat(m[1].replace(/,/g, '')), other = parseFloat(m[2].replace(/,/g, ''));
+        if (!isFinite(hi) || !isFinite(other) || hi === other) continue;
+        const computed = more ? hi > other : hi < other;
+        if (computed !== q.correct) {
+            flips.push({ id: q.id, claim: q.claim, storedCorrect: q.correct, computedCorrect: computed, newAnswer: q.answer });
+        }
+    }
+    return flips;
+}
+
 function findRankFlips() {
     const flips = [];
     for (const q of QOTD_QUESTIONS) {
@@ -454,6 +483,7 @@ for (const q of QOTD_QUESTIONS) {
 // Runs over every question, not just regenerated ones: a claim's rank can go
 // stale while its answer sentence never mentions a rank (V1/V2/V6/V7).
 report.rank_flip = findRankFlips();
+report.cmp_flip = findComparisonFlips();
 
 // ── Report ─────────────────────────────────────────────────────────
 
@@ -464,6 +494,7 @@ console.log(`Custom phrasing (left alone): ${report.custom.length}`);
 console.log(`Skipped:      ${report.skipped.length}`);
 console.log(`V6 truth flips: ${report.v6_flip.length}`);
 console.log(`Rank-claim flips: ${report.rank_flip.length}`);
+console.log(`Comparison flips: ${report.cmp_flip.length}`);
 console.log('═══════════════════════════════\n');
 
 if (report.regen.length) {
@@ -490,6 +521,14 @@ if (report.rank_flip.length) {
         console.log(`    checks: ${f.detail}`);
     }
 }
+if (report.cmp_flip.length) {
+    console.log('\n── COMPARISON TRUTH FLIPS (human decision required) ──');
+    for (const f of report.cmp_flip) {
+        console.log(`  ${f.id}: stored correct=${f.storedCorrect}, computed=${f.computedCorrect}`);
+        console.log(`    claim:  ${f.claim}`);
+        console.log(`    answer: ${f.newAnswer}`);
+    }
+}
 if (VERBOSE && report.custom.length) {
     console.log('\n── Custom-phrased (audit catches drift here) ──');
     for (const c of report.custom) console.log(`  ${c.id} (${c.variant}): ${c.answer}`);
@@ -502,7 +541,7 @@ if (VERBOSE && report.skipped.length) {
 // ── Mode handling ──────────────────────────────────────────────────
 
 if (CHECK_MODE) {
-    if (report.regen.length > 0 || report.v6_flip.length > 0 || report.rank_flip.length > 0) {
+    if (report.regen.length > 0 || report.v6_flip.length > 0 || report.rank_flip.length > 0 || report.cmp_flip.length > 0) {
         console.error('\n✗ Drift detected. Run `npm run sync-qotd` to refresh, then commit.');
         process.exit(1);
     }
@@ -519,6 +558,12 @@ if (report.v6_flip.length > 0) {
 if (report.rank_flip.length > 0) {
     console.error('\n✗ Rank-claim truth flip detected. Refusing to write changes.');
     console.error('  The claim names a rank the data no longer supports. Resolve by (a) rewording the claim to a band that survives rank movement, (b) flipping `correct`, or (c) retiring the question.');
+    process.exit(1);
+}
+
+if (report.cmp_flip.length > 0) {
+    console.error('\n✗ Comparison truth flip detected. Refusing to write changes.');
+    console.error('  Hawaiʻi crossed the median or the named state. Resolve by (a) flipping `correct`, (b) rewording the claim, or (c) for V7, picking a comparator 20+ ranks away.');
     process.exit(1);
 }
 
