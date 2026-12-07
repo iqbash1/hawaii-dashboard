@@ -37,7 +37,12 @@ jobs:
 
       - name: Install dependencies
         run: |
-          npm install --production 2>/dev/null || true
+          # Full install, not --production: the HUD PIT and NCES ACGR fetchers
+          # parse Excel with xlsx, a devDependency. --production skipped it, so
+          # both logged "FAIL: xlsx package missing" every run and never
+          # refreshed in CI (found 2026-12-07). No `|| true`: a failed install
+          # should fail the run, not degrade it silently.
+          npm ci
           # Pinned: OG cards are byte-reproducible only against a fixed Pillow.
           # Bump deliberately (and regenerate the cards) rather than floating.
           pip install "Pillow==11.3.0" --quiet
@@ -94,29 +99,43 @@ jobs:
       #       data-audit.yml but not here). Non-blocking on purpose: the other
       #       metrics still refresh, but the gap opens a data-drift issue,
       #       which the weekly health check rolls up as a yellow.
-      - name: Flag fetchers skipped for a missing API key
+      #       Same treatment for a fetcher that RAN but returned nothing (an
+      #       install gap, a parser break, a source format change): the merge
+      #       preserves its old years and the run stays green. "xlsx package
+      #       missing" hid HUD PIT and NCES ACGR this way until 2026-12-07.
+      #       Metrics marked nextUpdate "Discontinued" are expected to be empty.
+      - name: Flag fetchers that skipped or returned no data
         uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');
             const log = fs.existsSync('/tmp/build-state-output.txt')
               ? fs.readFileSync('/tmp/build-state-output.txt', 'utf8') : '';
+            const DD = new Function(fs.readFileSync('js/data.js', 'utf8') + '; return DASHBOARD_DATA;')();
+            const flag = async (title, lead, items, fix) => {
+              core.warning(`${title}:\n${items.join('\n')}`);
+              const { data: open } = await github.rest.issues.listForRepo({
+                owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: 'data-drift' });
+              if (open.some(i => i.title === title)) return;
+              await github.rest.issues.create({
+                owner: context.repo.owner, repo: context.repo.repo, title, labels: ['data-drift'],
+                body: [lead, '', ...items, '', fix].join('\n'),
+              });
+            };
             const misses = [...new Set([...log.matchAll(/^Fetching: (.+?)\.\.\.\s*\n\s*SKIP: (\w+) env var not set/gm)]
               .map(m => `- ${m[1]}: \`${m[2]}\` not set`))];
-            if (!misses.length) { core.info('No fetcher skipped for a missing key.'); return; }
-            core.warning(`Fetchers skipped for a missing API key:\n${misses.join('\n')}`);
-            const title = 'Data refresh: fetcher skipped for a missing API key';
-            const { data: open } = await github.rest.issues.listForRepo({
-              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: 'data-drift' });
-            if (open.some(i => i.title === title)) return;
-            await github.rest.issues.create({
-              owner: context.repo.owner, repo: context.repo.repo, title, labels: ['data-drift'],
-              body: [
-                'These fetchers did not run this cycle because the refresh workflow does not pass their key, so their metrics did not refresh:',
-                '', ...misses, '',
-                'Fix: add the secret to the "Fetch state-level data" step env in `.github/workflows/refresh-data.yml` (the secret usually already exists; `data-audit.yml` may wire it).',
-              ].join('\n'),
-            });
+            if (misses.length) await flag('Data refresh: fetcher skipped for a missing API key',
+              'These fetchers did not run this cycle because the refresh workflow does not pass their key, so their metrics did not refresh:',
+              misses,
+              'Fix: add the secret to the "Fetch state-level data" step env in `.github/workflows/refresh-data.yml` (the secret usually already exists; `data-audit.yml` may wire it).');
+            const block = (log.match(/fetcher\(s\) returned no data this run[^\n]*\n((?:[ \t]+- \S+\n?)+)/) || [])[1] || '';
+            const empty = block.split('\n').map(l => l.trim().replace(/^- /, ''))
+              .filter(m => m && (DD[m] || {}).nextUpdate !== 'Discontinued').map(m => `- \`${m}\``);
+            if (empty.length) await flag('Data refresh: fetcher returned no data',
+              'These fetchers ran but returned no data, so their metrics kept last run\'s years:',
+              empty,
+              'Fix: read the "Fetch state-level data" log for each one\'s FAIL line (a missing package, an HTTP error, a changed source format).');
+            if (!misses.length && !empty.length) core.info('Every fetcher ran and returned data.');
 
       - name: Fetch county-level data
         id: fetch_county
