@@ -140,7 +140,7 @@ hawaii-dashboard/
 │   ├── qotd.test.js            # QOTD bank validators (claim/answer/medianSeries invariants)
 │   ├── subscribe.test.js       # Unit tests for worker-subscribe.mjs (validation, signed token, both handlers; Turnstile + Resend stubbed)
 │   ├── mcp.test.js             # Unit tests for worker-mcp.mjs (protocol, both eras, all 4 tools; env.ASSETS stubbed from json/)
-│   ├── cron.test.js            # Unit tests for worker-cron.mjs (workflow_dispatch call, failure on non-204 or missing token)
+│   ├── cron.test.js            # Unit tests for worker-cron.mjs (workflow_dispatch call with the token's expiry, failure on non-204 or missing token)
 │   ├── email.test.js           # Unit tests for the subscriber email builders (scripts/email-template.js, send-qotd-email.js, send-otc-email.js)
 │   └── email-monitor.test.js   # Unit tests for the subscription monitoring verdicts (scripts/email-monitor.js)
 ├── .github/
@@ -1034,7 +1034,7 @@ A honeypot hit still returns success and sends nothing, so the endpoint never re
 
 ### Configuration (not in the repo)
 
-- Worker secrets (`wrangler secret put`): `RESEND_API_KEY`, `RESEND_SEGMENT_ID`, `TURNSTILE_SECRET_KEY`, `SUBSCRIBE_SIGNING_KEY`, and `GITHUB_DISPATCH_TOKEN` (fine-grained GitHub token, this repo only, Actions read and write; used by `worker-cron.mjs`). Local dev reads the same names from `.dev.vars` (gitignored); use Turnstile's always-pass test secret `1x0000000000000000000000000000000AA` and the Beta segment there.
+- Worker secrets (`wrangler secret put`): `RESEND_API_KEY`, `RESEND_SEGMENT_ID`, `TURNSTILE_SECRET_KEY`, `SUBSCRIBE_SIGNING_KEY`, and `GITHUB_DISPATCH_TOKEN` (fine-grained GitHub token, this repo only, Actions read and write; used by `worker-cron.mjs`). Give it a long expiry: the first one expired after GitHub's default 30 days (2026-12-03) and the cron failed silently for four days. Each cron run's title carries the token's expiry date, and the health check warns 14 days ahead. Local dev reads the same names from `.dev.vars` (gitignored); use Turnstile's always-pass test secret `1x0000000000000000000000000000000AA` and the Beta segment there.
 - Turnstile widget "hawaiidashboard.org subscribe", managed mode, domains hawaiidashboard.org and localhost. The public sitekey is hardcoded in the page.
 - Resend: domain `hawaiidashboard.org` verified (DKIM at `resend._domainkey`, SPF on `send.`), segments "Dashboard readers" (live) and "Beta" (test sends). The pre-existing DMARC record is `p=reject`; Resend's signing aligns with it, any other sender will be rejected.
 - Cloudflare WAF rate-limit rule: 5 POSTs per 10 seconds per IP on `/api/subscribe`.
@@ -1069,7 +1069,7 @@ Change it with `gh variable set EMAIL_SEND_MODE --body beta` (or `live`). `--pre
 
 ### Monitoring (Phase 4)
 
-- **Weekly health check** row "Email subscriptions" (`scripts/email-monitor.js`, `subscriptionHealth()`): Resend domain still verified, active readers with this week's signups and unsubscribes, whether today's `qotd-<date>` broadcast was sent (red when neither today's nor yesterday's exists), whether every post published since 2026-09-09 and older than two days has its `otc-<slug>` broadcast, and that `GET /api/subscribe` still answers 405. Needs `RESEND_API_KEY` + `RESEND_SEGMENT_ID` (yellow without them).
+- **Weekly health check** row "Email subscriptions" (`scripts/email-monitor.js`, `subscriptionHealth()`): Resend domain still verified, active readers with this week's signups and unsubscribes, whether today's `qotd-<date>` broadcast was sent (red when neither today's nor yesterday's exists), whether every post published since 2026-09-09 and older than two days has its `otc-<slug>` broadcast, that the Cloudflare cron started a run in the last 26 hours (red otherwise; only runs titled `(cron, token expires ...)` count, so a hand-started run cannot mask a dead cron) and that its token is not within 14 days of expiry (yellow) or expired (red), and that `GET /api/subscribe` still answers 405. Needs `RESEND_API_KEY` + `RESEND_SEGMENT_ID` (yellow without them).
 - **Weekly GA4 email** section "Email subscribers": the site-side funnel from the GA4 events (`subscribe_opened` → `subscribe_submitted` → `subscribe_confirmed`, Hawaiʻi-scoped) and the Resend list (active readers, new in 7 and 28 days, unsubscribed).
 - **Rolling `email-failed` issue**: either email workflow opens or updates it when a run fails and the next successful run closes it; the health check rolls it up under "Automated alerts".
 - Pure verdict functions are unit-tested in `tests/email-monitor.test.js`.
