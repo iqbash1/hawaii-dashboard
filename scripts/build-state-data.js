@@ -304,19 +304,35 @@ function parseCensusResponse(json, computeFn) {
 // Census ACS Fetchers - Full Time Series
 // ===========================================================
 
+// ACS renumbers B15003 between vintages: 2025 merged two early-grade lines,
+// moving the four degree lines from _022E-_025E to _020E-_023E. The old codes
+// then fail (_024E/_025E gone) or, worse, still resolve but mean professional
+// and doctorate. Resolve the degree lines by label from each year's own list.
+const B15003_DEGREES = ["Bachelor's degree", "Master's degree", 'Professional school degree', 'Doctorate degree'];
+const b15003Cache = {};
+async function b15003DegreeVars(year) {
+    if (!b15003Cache[year]) {
+        const meta = await fetchJSON(`https://api.census.gov/data/${year}/acs/acs1/groups/B15003.json`);
+        const v = meta.variables || {};
+        const vars = B15003_DEGREES.map((name) => Object.keys(v).find((k) => k.endsWith('E') && v[k].label.split('!!').pop() === name));
+        if (vars.some((x) => !x)) throw new Error(`B15003 ${year}: degree lines not found by label`);
+        b15003Cache[year] = vars;
+    }
+    return b15003Cache[year];
+}
+
 async function fetchBaOrHigher() {
     console.log('Fetching: Bachelor\'s degree or higher (Census ACS B15003)...');
-    const vars = 'B15003_022E,B15003_023E,B15003_024E,B15003_025E,B15003_001E';
     const data = {};
 
     for (const year of ACS_YEARS) {
         try {
-            const url = `https://api.census.gov/data/${year}/acs/acs1?get=NAME,${vars}&for=state:*`;
+            const degrees = await b15003DegreeVars(year);
+            const url = `https://api.census.gov/data/${year}/acs/acs1?get=NAME,${degrees.join(',')},B15003_001E&for=state:*`;
             const json = await fetchJSON(url);
             const states = parseCensusResponse(json, (row) => {
                 const total = parseFloat(row['B15003_001E']);
-                const sum = parseFloat(row['B15003_022E']) + parseFloat(row['B15003_023E']) +
-                            parseFloat(row['B15003_024E']) + parseFloat(row['B15003_025E']);
+                const sum = degrees.reduce((acc, k) => acc + parseFloat(row[k]), 0);
                 return total > 0 ? parseFloat((sum / total).toFixed(4)) : null;
             });
             if (Object.keys(states).length > 0) {
@@ -331,7 +347,7 @@ async function fetchBaOrHigher() {
     return Object.keys(data).length > 0 ? {
         source: 'Census ACS 1-Year, Table B15003',
         calculation: '(Bachelor\'s + Master\'s + Professional + Doctorate) / Total population aged 25+',
-        rawVariables: '(B15003_022E + B15003_023E + B15003_024E + B15003_025E) / B15003_001E',
+        rawVariables: "(B15003 Bachelor's + Master's + Professional + Doctorate lines, resolved by label per vintage: _022E-_025E through 2024, _020E-_023E from 2025) / B15003_001E",
         data,
     } : null;
 }

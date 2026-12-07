@@ -250,9 +250,11 @@ async function fetchACSCounty(label, vars, computeFn, years, subjectTable) {
 
     for (const year of (years || ACS_YEARS)) {
         try {
-            const url = `https://api.census.gov/data/${year}/acs/${endpoint}?get=NAME,${vars}&for=county:${COUNTY_FIPS_CODES.join(',')}&in=state:15`;
+            // vars may be a function of the year for tables ACS renumbers (B15003).
+            const v = typeof vars === 'function' ? await vars(year) : vars;
+            const url = `https://api.census.gov/data/${year}/acs/${endpoint}?get=NAME,${v}&for=county:${COUNTY_FIPS_CODES.join(',')}&in=state:15`;
             const json = await fetchJSON(url);
-            const countyVals = parseCensusCounty(json, computeFn);
+            const countyVals = parseCensusCounty(json, (row) => computeFn(row, year));
             for (const [county, val] of Object.entries(countyVals)) {
                 byCounty[county][year.toString()] = val;
             }
@@ -272,12 +274,28 @@ async function fetchACSCounty(label, vars, computeFn, years, subjectTable) {
 // Census ACS Fetchers
 // ===========================================================
 
+// ACS renumbers B15003 between vintages: 2025 merged two early-grade lines,
+// moving the four degree lines from _022E-_025E to _020E-_023E. The old codes
+// then fail (_024E/_025E gone) or, worse, still resolve but mean professional
+// and doctorate. Resolve the degree lines by label from each year's own list.
+const B15003_DEGREES = ["Bachelor's degree", "Master's degree", 'Professional school degree', 'Doctorate degree'];
+const b15003Cache = {};
+async function b15003DegreeVars(year) {
+    if (!b15003Cache[year]) {
+        const meta = await fetchJSON(`https://api.census.gov/data/${year}/acs/acs1/groups/B15003.json`);
+        const v = meta.variables || {};
+        const vars = B15003_DEGREES.map((name) => Object.keys(v).find((k) => k.endsWith('E') && v[k].label.split('!!').pop() === name));
+        if (vars.some((x) => !x)) throw new Error(`B15003 ${year}: degree lines not found by label`);
+        b15003Cache[year] = vars;
+    }
+    return b15003Cache[year];
+}
+
 async function fetchBaOrHigher() {
-    const vars = 'B15003_022E,B15003_023E,B15003_024E,B15003_025E,B15003_001E';
-    return fetchACSCounty("Bachelor's degree+ (B15003)", vars, (row) => {
+    const vars = async (year) => `${(await b15003DegreeVars(year)).join(',')},B15003_001E`;
+    return fetchACSCounty("Bachelor's degree+ (B15003)", vars, (row, year) => {
         const total = parseFloat(row['B15003_001E']);
-        const sum = parseFloat(row['B15003_022E']) + parseFloat(row['B15003_023E']) +
-                    parseFloat(row['B15003_024E']) + parseFloat(row['B15003_025E']);
+        const sum = b15003Cache[year].reduce((acc, k) => acc + parseFloat(row[k]), 0);
         return total > 0 ? parseFloat((sum / total).toFixed(4)) : null;
     });
 }
