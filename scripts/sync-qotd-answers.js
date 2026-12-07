@@ -377,10 +377,10 @@ function parseRankAssertion(claim) {
     return null;
 }
 
-/** Questions whose claim asserts a rank the data no longer supports. */
 // Comparison truth: q061 ("More of Hawaiʻi's roads are in poor condition than
 // California's", false) had its answer rewritten to "15.7% versus California
 // at 15.3%" in the November 2026 refresh while `correct` kept the old verdict.
+// (Its comparator was then swapped to Texas, 20+ ranks away per the V7 rule.)
 // Claims with no direction word, or both, are left to a human.
 const MORE_RE = /\b(more|higher|high|greater|larger|bigger|above)\b/i;
 const LESS_RE = /\b(fewer|less|lower|low|smaller|below)\b/i;
@@ -402,6 +402,7 @@ function findComparisonFlips() {
     return flips;
 }
 
+/** Questions whose claim asserts a rank the data no longer supports. */
 function findRankFlips() {
     const flips = [];
     for (const q of QOTD_QUESTIONS) {
