@@ -53,8 +53,10 @@ git push
 npm run indexnow
 ```
 
-If step 2 reports a **V6 truth flip** (a "gone up / gone down"
-question's direction changed because the latest year advanced):
+If step 2 reports a **truth flip** (a V6 "gone up / gone down" question's
+direction changed because the latest year advanced; a rank claim such as
+"only one other state" no longer holds; or a V1/V2/V7 comparison crossed
+over, as q061's Hawaiʻi-vs-California roads did in November 2026):
 
 - Either revert to the prior data
 - Or update the claim wording to match the new direction + flip the

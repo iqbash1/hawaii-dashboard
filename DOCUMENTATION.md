@@ -798,7 +798,7 @@ The footer paragraph carries `id="last-updated"` so the XLSX export (`downloadDa
 `.github/workflows/refresh-data.yml` runs on the 28th of each month (7:17 UTC). The 28th is chosen so BOTH monthly sources are out before the cron fires: BLS state LAUS (3rd Friday, 17th–22nd) and EIA Electric Power Monthly (about the 24th–26th). It ran on the 23rd until 2026-09-12, which sat between the two, so the EIA metrics lagged their source by a full month every cycle.
 
 1. Snapshots current data files for later diffing
-2. Runs `build-state-data.js` (50-state federal-API fetcher)
+2. Runs `build-state-data.js` (50-state federal-API fetcher), after `npm ci` (the HUD PIT and NCES ACGR fetchers parse Excel with the `xlsx` devDependency, which the old `npm install --production` skipped until 2026-12-07). A fetcher that skips for a missing key or returns no data opens a `data-drift` issue (metrics with `nextUpdate: "Discontinued"` excepted)
 3. Runs `build-county-data.js` (4-county aggregator)
 4. Runs `recompute-data.js` to derive `data.js` from `state-data.js` (HI series + 50-state medianSeries)
 5. Runs `update-monthly.js` to refresh the 4 metrics with monthly callouts (UR, LFP, electricity price, renewables share)
@@ -807,7 +807,7 @@ The footer paragraph carries `id="last-updated"` so the XLSX export (`downloadDa
 8. Runs `generate-og-pages.py` to regenerate OG images + stub pages
 9. Validates data integrity (`--strict`)
 10. **Blocking** fresh-fetch drift check: re-fetches each auto-audited metric's latest HI year directly from the canonical federal source and exits non-zero if any drift exceeds tolerance (0.5% relative / 0.0001 absolute)
-11. Opens a pull request for human review before merge (or opens a `data-quality` issue if validation surfaced errors)
+11. Opens a pull request for human review before merge (or opens a `data-quality` issue if validation surfaced errors). The PR's "Passed" covers the data gate only: run the full `npm run validate` on its branch before merging (#94 and #109 both said Passed while narrative, QOTD and audit gates failed), and nothing merges it automatically (#109 sat 9 days)
 
 ### Automated (twice-daily drift audit)
 
@@ -830,7 +830,7 @@ Three weekly workflows surface drift via rolling labeled issues. Each maintains 
 Nine gates run in sequence; any error fails the command:
 1. `validate-data.js`, data structure, ranges, YoY spikes, parity, writer allowlist, county-data and state-data floor checks, latestMonthly staleness + seasonal-envelope sanity (Sections 1–15, 17). Optional opt-in modes: `--fresh-fetch` (Section 16) re-fetches every wired metric from the canonical source; `--probe-floor` (Section 18) probes for years available beyond what's stored.
 2. `audit-narrative-numbers.js --gate --gate-new`, rank/value claims in `rankHistoryNarrative`, plus the county/superlative/rank-window/quantifier shapes promoted from advisory to blocking on 2026-08-09, plus (2026-11-02) rank/value/trend claims about the named comparator state in `rankHistoryNarrative.benchmarks[].text` and `caution.text`
-3. `sync-qotd-answers.js --check`, QOTD answer drift (refuses V6 truth-flips)
+3. `sync-qotd-answers.js --check`, QOTD answer drift (refuses V6, rank-claim and V1/V2/V7 comparison truth flips)
 4. `audit-internal.py --gate`, 10-phase site audit (P0+P1 findings block; P2 informational)
 5. `update-metric-counts.js --check`, hardcoded "N metrics" counts across HTML/tests/docs must match `Object.keys(DASHBOARD_DATA).length`; "X of N county" must match `Object.keys(COUNTY_DATA).length`
 6. `generate-fyc-pages.js --check`, the 7 Change Summary HTMLs must byte-match the single-source generator; hand-edits fail until `npm run generate-fyc` runs
