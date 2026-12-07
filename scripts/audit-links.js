@@ -52,6 +52,10 @@ const EXPECTED_BLOCK = [
     // and /hawaii-clean-energy-initiative/ is indexed by Google with its real
     // title (its last Wayback 200 is 2022, i.e. before the challenge went up).
     'energy.hawaii.gov',
+    // Colorado OEDIT (real_per_capita_income benchmark source): 403 to curl even
+    // with a browser User-Agent, full "Colorado's Industries" page in a real
+    // browser (confirmed 2026-12-01, issue #107).
+    'oedit.colorado.gov',
     // Academic / publisher portals
     'papers.ssrn.com',
     'www.journals.uchicago.edu',
