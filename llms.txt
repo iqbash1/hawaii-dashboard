@@ -62,7 +62,7 @@ Latest Hawaiʻi figure and 50-state rank for each metric, regenerated from the d
    Page: https://hawaiidashboard.org/c/naep_reading_8/ | State CSV: https://hawaiidashboard.org/data/naep_reading_8_state.csv
 20. **High School Graduation Rate**: Hawaiʻi 86.0% in 2022, ranked #29 of 48 states (#1 = best). Share of 9th-graders who earn a regular diploma within four years, adjusted for students who transfer in or out. Source: NCES.
    Page: https://hawaiidashboard.org/c/acgr/ | State CSV: https://hawaiidashboard.org/data/acgr_state.csv
-21. **Adults with Bachelor’s Degree+**: Hawaiʻi 37.8% in 2024, ranked #17 of 50 states (#1 = best). Share of adults age 25 and older who hold a bachelor’s degree or higher. Source: Census ACS / FRED.
+21. **Adults with Bachelor’s Degree+**: Hawaiʻi 38.9% in 2025, ranked #16 of 50 states (#1 = best). Share of adults age 25 and older who hold a bachelor’s degree or higher. Source: Census ACS / FRED.
    Page: https://hawaiidashboard.org/c/ba_or_higher_pct/ | State CSV: https://hawaiidashboard.org/data/ba_or_higher_pct_state.csv | County CSV: https://hawaiidashboard.org/data/ba_or_higher_pct_county.csv
 
 ### Infrastructure & Trust

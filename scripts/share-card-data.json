@@ -3,21 +3,21 @@
   "residential_price_cpkwh": {
     "rank": 50,
     "of": 50,
-    "val": 40.59,
+    "val": 40.4,
     "year": "2025",
-    "median": 15.345
+    "median": 15.335
   },
   "home_price_to_income": {
     "rank": 50,
     "of": 50,
-    "val": 8.69,
-    "year": "2024"
+    "val": 8.58,
+    "year": "2025"
   },
   "renter_cost_burden_pct": {
     "rank": 47,
     "of": 50,
-    "val": 0.5496,
-    "year": "2024"
+    "val": 0.5511,
+    "year": "2025"
   },
   "real_per_capita_income": {
     "rank": 46,
@@ -28,21 +28,21 @@
   "violent_crime_rate": {
     "rank": 8,
     "of": 50,
-    "val": 213.7,
+    "val": 213.6,
     "year": "2025",
-    "median": 300.7
+    "median": 299.65
   },
   "property_crime_rate": {
     "rank": 35,
     "of": 50,
-    "val": 1681.9,
+    "val": 1682,
     "year": "2025"
   },
   "gini_index": {
-    "rank": 12,
+    "rank": 11,
     "of": 50,
-    "val": 45.42,
-    "year": "2024"
+    "val": 45.23,
+    "year": "2025"
   },
   "unsheltered_homeless_rate": {
     "rank": 48,
@@ -53,7 +53,7 @@
   "unemployment_rate": {
     "rank": 3,
     "of": 50,
-    "val": 0.0248,
+    "val": 0.0254,
     "year": "2026"
   },
   "naep_reading_8": {

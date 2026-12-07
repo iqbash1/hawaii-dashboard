@@ -5,7 +5,7 @@
 // backfill scripts contributing the historical metrics this fetcher
 // does not cover; build-state-data.js MERGES with the existing file
 // rather than overwriting, to preserve those backfilled metrics).
-// Generated: 2026-11-28T16:17:24.907Z
+// Generated: 2026-12-07T18:35:28.489Z
 //
 // Contains per-state values across all available years.
 // Structure: { slug: { source, calculation, data: { year: { state: val } } } }
@@ -638,7 +638,7 @@ const STATE_DATA = {
   "ba_or_higher_pct": {
     "source": "Census ACS 1-Year, Table B15003",
     "calculation": "(Bachelor's + Master's + Professional + Doctorate) / Total population aged 25+",
-    "rawVariables": "(B15003_022E + B15003_023E + B15003_024E + B15003_025E) / B15003_001E",
+    "rawVariables": "(B15003 Bachelor's + Master's + Professional + Doctorate lines, resolved by label per vintage: _022E-_025E through 2024, _020E-_023E from 2025) / B15003_001E",
     "data": {
       "2008": {
         "Alabama": 0.2199,
@@ -1471,6 +1471,58 @@ const STATE_DATA = {
         "West Virginia": 0.2438,
         "Wisconsin": 0.3456,
         "Wyoming": 0.3228
+      },
+      "2025": {
+        "Alabama": 0.3107,
+        "Alaska": 0.3295,
+        "Arizona": 0.3427,
+        "Arkansas": 0.2881,
+        "California": 0.388,
+        "Colorado": 0.4714,
+        "Connecticut": 0.4359,
+        "Delaware": 0.39,
+        "Florida": 0.3668,
+        "Georgia": 0.3627,
+        "Hawaiʻi": 0.3891,
+        "Idaho": 0.3316,
+        "Illinois": 0.3911,
+        "Indiana": 0.3074,
+        "Iowa": 0.3258,
+        "Kansas": 0.3667,
+        "Kentucky": 0.2871,
+        "Louisiana": 0.2831,
+        "Maine": 0.386,
+        "Maryland": 0.4547,
+        "Massachusetts": 0.4923,
+        "Michigan": 0.3386,
+        "Minnesota": 0.408,
+        "Mississippi": 0.2693,
+        "Missouri": 0.3369,
+        "Montana": 0.3623,
+        "Nebraska": 0.3621,
+        "Nevada": 0.2904,
+        "New Hampshire": 0.4155,
+        "New Jersey": 0.4505,
+        "New Mexico": 0.3137,
+        "New York": 0.4201,
+        "North Carolina": 0.3806,
+        "North Dakota": 0.3429,
+        "Ohio": 0.3251,
+        "Oklahoma": 0.2866,
+        "Oregon": 0.3662,
+        "Pennsylvania": 0.3713,
+        "Rhode Island": 0.3993,
+        "South Carolina": 0.3446,
+        "South Dakota": 0.3301,
+        "Tennessee": 0.3279,
+        "Texas": 0.3554,
+        "Utah": 0.3912,
+        "Vermont": 0.4454,
+        "Virginia": 0.4471,
+        "Washington": 0.4144,
+        "West Virginia": 0.2469,
+        "Wisconsin": 0.3524,
+        "Wyoming": 0.3374
       }
     }
   },

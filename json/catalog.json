@@ -451,13 +451,13 @@
    "unit_label": "hold a bachelor's degree or higher",
    "higher_is_better": true,
    "hawaii": {
-    "year": "2024",
-    "value": 37.76,
-    "display": "37.8%",
-    "rank": 17,
+    "year": "2025",
+    "value": 38.91,
+    "display": "38.9%",
+    "rank": 16,
     "of": 50
    },
-   "median_50_states": 35.6,
+   "median_50_states": 36.22,
    "source": "Census ACS / FRED",
    "page_url": "https://hawaiidashboard.org/c/ba_or_higher_pct/",
    "json_url": "https://hawaiidashboard.org/json/ba_or_higher_pct.json",

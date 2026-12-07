@@ -842,18 +842,18 @@
   ]
  },
  "counties": {
-  "year": "2024",
+  "year": "2026",
   "values": {
-   "Honolulu": 2.52,
-   "Hawaiʻi": 2.99,
-   "Maui": 4.07,
-   "Kauaʻi": 2.43
+   "Honolulu": 2.55,
+   "Hawaiʻi": 3.1,
+   "Maui": 2.73,
+   "Kauaʻi": 2.86
   },
   "display": {
    "Honolulu": "2.5%",
-   "Hawaiʻi": "3.0%",
-   "Maui": "4.1%",
-   "Kauaʻi": "2.4%"
+   "Hawaiʻi": "3.1%",
+   "Maui": "2.7%",
+   "Kauaʻi": "2.9%"
   }
  }
 }

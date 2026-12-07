@@ -504,16 +504,16 @@
  "counties": {
   "year": "2024",
   "values": {
-   "Honolulu": 54926,
-   "Hawaiʻi": 42432,
-   "Maui": 49636,
-   "Kauaʻi": 49401
+   "Honolulu": 55401,
+   "Hawaiʻi": 42851,
+   "Maui": 50650,
+   "Kauaʻi": 49971
   },
   "display": {
    "Honolulu": "$55K",
-   "Hawaiʻi": "$42K",
-   "Maui": "$50K",
-   "Kauaʻi": "$49K"
+   "Hawaiʻi": "$43K",
+   "Maui": "$51K",
+   "Kauaʻi": "$50K"
   }
  }
 }
