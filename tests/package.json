@@ -14,6 +14,6 @@
     "@playwright/test": "^1.66.1",
     "chrome-launcher": "^1.2.3",
     "http-server": "^14.1.1",
-    "lighthouse": "^13.6.0"
+    "lighthouse": "^13.9.1"
   }
 }
