@@ -30,8 +30,13 @@ describe('dailyEmailStatus', () => {
         assert.equal(mon.dailyEmailStatus([sent('qotd-2026-09-14'), sent('qotd-2026-09-13')], '2026-09-14').status, 'green');
     });
     it('is yellow when today\'s exists but has not gone out, or only yesterday\'s exists', () => {
-        assert.equal(mon.dailyEmailStatus([sent('qotd-2026-09-14', 'scheduled')], '2026-09-14').status, 'yellow');
+        assert.equal(mon.dailyEmailStatus([sent('qotd-2026-09-14', 'scheduled')], '2026-09-14', NOW).status, 'yellow');
         assert.equal(mon.dailyEmailStatus([sent('qotd-2026-09-13')], '2026-09-14').status, 'yellow');
+    });
+    it('is green while today\'s is scheduled and 06:00 HST has not come yet', () => {
+        const at = t => mon.dailyEmailStatus([sent('qotd-2026-09-14', 'scheduled')], '2026-09-14', Date.parse(t)).status;
+        assert.equal(at('2026-09-14T13:23:00Z'), 'green');   // 03:23 HST
+        assert.equal(at('2026-09-14T16:31:00Z'), 'yellow');  // 06:31 HST
     });
     it('is red when neither today\'s nor yesterday\'s broadcast exists', () => {
         const r = mon.dailyEmailStatus([sent('qotd-2026-09-10'), sent('otc-some-post')], '2026-09-14');

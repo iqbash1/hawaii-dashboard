@@ -231,33 +231,32 @@
         };
     }
 
-    /* ── Per-metric per-span exclusion list ──
+    /* ── Per-metric earliest usable base year ──
      * Some metrics have data going back far enough to qualify for a longer-span
-     * change view, but the base year is methodologically noisy enough that the
-     * computed change misleads. We hide those (span, slug) pairs.
+     * change view, but the early years are methodologically noisy enough that a
+     * change measured from them misleads. Views whose base year lands before
+     * this floor drop the metric.
      *
-     * road_poor_pct on 20-year: base year 2004 sits inside the FHWA pre-2007
-     * IRI-standardization window. State YoY swings in that window (HI 2000-2001
-     * +79%, 2004-2005 +66%) are vintage-transition artifacts rather than real
-     * road-condition changes. A 2024-vs-2004 delta would frame those artifacts
-     * as a long-run trend; the 15-year and 25-year views are unaffected
-     * (15yr base = 2009, post-standardization; 25yr base = 1999, before
-     * dataset starts).
+     * road_poor_pct: before 2007 FHWA had not standardized IRI reporting. State
+     * YoY swings in that window (HI 2000-2001 +79%, 2004-2005 +66%) are
+     * vintage-transition artifacts rather than real road-condition changes, and
+     * a delta from 2000 or 2005 would frame them as a long-run trend.
+     *
+     * Keyed on the base year, not on the span: the earlier per-span list named
+     * only the 20-year view, so when 2025 data landed the 25-year view gained a
+     * 2025-vs-2000 row (live 2026-12-07 to 2026-12-23).
      */
-    const SPAN_EXCLUSIONS = {
-        20: new Set(['road_poor_pct']),
-    };
+    const MIN_BASE_YEAR = { road_poor_pct: 2007 };
 
     /* ── Compute change for a metric over SPAN_YEARS ── */
     function computeChange(slug) {
         const m = DASHBOARD_DATA[slug];
         if (!m) return null;
-        if (SPAN_EXCLUSIONS[SPAN_YEARS]?.has(slug)) return null;
         const isDec = isDecimalPct(m);
         const latest = getLatest(m.hawaii);
         if (!latest) return null;
         const base = getVal(m.hawaii, latest.year - SPAN_YEARS);
-        if (!base) return null;
+        if (!base || base.year < MIN_BASE_YEAR[slug]) return null;
 
         const gap = latest.year - base.year;
 

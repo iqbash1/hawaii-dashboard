@@ -51,12 +51,15 @@ function readerStats(contacts, now = Date.now()) {
 }
 
 /** Did today's question go out? `todayHst` is a YYYY-MM-DD in Hawaiʻi time. */
-function dailyEmailStatus(broadcasts, todayHst) {
+function dailyEmailStatus(broadcasts, todayHst, now = Date.now()) {
     const yesterday = new Date(Date.parse(todayHst) - DAY).toISOString().slice(0, 10);
     const byName = name => broadcasts.find(b => b.name === name);
     const today = byName(`qotd-${todayHst}`);
     if (today) {
         if (today.status === 'sent') return { status: 'green', detail: `today's question sent (${todayHst})` };
+        // Broadcasts are created from 01:00 HST for a 06:00 HST send, so until then
+        // "scheduled" is the healthy state (half an hour's grace for Resend).
+        if (today.status === 'scheduled' && now < Date.parse(`${todayHst}T06:30:00-10:00`)) return { status: 'green', detail: `today's question is scheduled for 06:00 HST (${todayHst})` };
         return { status: 'yellow', detail: `today's question is "${today.status}", not sent yet (${todayHst})` };
     }
     if (byName(`qotd-${yesterday}`)) return { status: 'yellow', detail: `no broadcast for today (${todayHst}) yet; yesterday's went out` };
