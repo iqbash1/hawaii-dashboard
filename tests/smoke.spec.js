@@ -359,10 +359,15 @@ test.describe('Change Summary: longer-window views (15/20/25)', () => {
     //   25y gained naep_math_8 (now 1990+, gap >= 25)
     //   2026-06: gini_index added (2006+); appears in 10y (+1) and 15y (+1),
     //            excluded from 20y/25y (no pre-2006 data).
+    //   2026-12: 2025 ACS data: uninsured_rate (2010+) joins 15y; ba_or_higher_pct,
+    //            renter_cost_burden_pct and home_price_to_income (2005+) join 20y.
+    //            road_poor_pct stays out of 20y and 25y (MIN_BASE_YEAR in fyc.js).
+    // A failure here on a data refresh PR is a real question, not noise: name the
+    // metric that crossed and check its base year is sound before editing a count.
     // Update these values whenever a metric crosses an inclusion threshold.
     const EXPECTED = [
-        { path: '/fifteen-year-change/',   label: '15 years', rows: 23 },
-        { path: '/twenty-year-change/',    label: '20 years', rows: 14 },
+        { path: '/fifteen-year-change/',   label: '15 years', rows: 24 },
+        { path: '/twenty-year-change/',    label: '20 years', rows: 17 },
         { path: '/twenty-five-year-change/', label: '25 years', rows: 11 },
     ];
     for (const { path, label, rows } of EXPECTED) {

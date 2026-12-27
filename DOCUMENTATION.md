@@ -558,13 +558,15 @@ A standalone summary page for policymakers, linked from the top nav as "Summary.
 
 | View | Metrics included | Excluded (insufficient history) |
 |------|-------------------|--------------------------------|
-| 1-year | 26 |: (relaxed: see below) |
-| 3-year | 24 | naep math/reading (biennial, gap 2) |
-| 5-year | 26 |: |
-| 10-year | 25 | broadband |
-| 15-year | 21 | broadband, pcp, uninsured, acgr, homeless |
-| 20-year | 14 | + ba-or-higher, real-pci, renter-burden, home-price, roads, food-insecurity, labor-productivity |
-| 25-year | 10 | + naep math/reading, renewables, net-migration |
+| 1-year | 27 |: (relaxed: see below) |
+| 3-year | 25 | naep math/reading (biennial, gap 2) |
+| 5-year | 27 |: |
+| 10-year | 26 | broadband |
+| 15-year | 24 | broadband, pcp, acgr |
+| 20-year | 17 | + uninsured, homeless, real-pci, food-insecurity, labor-productivity, gini; roads (base year floor) |
+| 25-year | 11 | + ba-or-higher, renter-burden, home-price, renewables, net-migration, naep math; roads (base year floor) |
+
+**Base year floor:** `MIN_BASE_YEAR` in `js/fyc.js` drops a metric from any view whose base year predates its usable data. `road_poor_pct` needs 2007 or later (FHWA's IRI reporting was not standardized before then), so it re-enters the 20-year view when 2027 data lands. It is keyed on the base year rather than the view, so new data cannot slide a bad base year into a view the list forgot.
 
 **1-year view: relaxed exclusion:** `/one-year-change/` keeps metrics whose realized gap is more than 1 year (e.g., NAEP 2022→2024 shows a 2-year change) and tags them with a **"not reported annually"** label via `.fyc-stale-note`. The only exclusion is `gap < 1` (base fell back to the same year as latest: no signal). Rationale: for a 1-year view, a biennial metric's 2-year change is more useful than hiding the metric outright. Longer spans (3/5/10/15/20/25) keep the strict exclusion.
 
@@ -1069,7 +1071,7 @@ Change it with `gh variable set EMAIL_SEND_MODE --body beta` (or `live`). `--pre
 
 ### Monitoring (Phase 4)
 
-- **Weekly health check** row "Email subscriptions" (`scripts/email-monitor.js`, `subscriptionHealth()`): Resend domain still verified, active readers with this week's signups and unsubscribes, whether today's `qotd-<date>` broadcast was sent (red when neither today's nor yesterday's exists), whether every post published since 2026-09-09 and older than two days has its `otc-<slug>` broadcast, that the Cloudflare cron started a run in the last 26 hours (red otherwise; only runs titled `(cron, token expires ...)` count, so a hand-started run cannot mask a dead cron) and that its token is not within 14 days of expiry (yellow) or expired (red), and that `GET /api/subscribe` still answers 405. Needs `RESEND_API_KEY` + `RESEND_SEGMENT_ID` (yellow without them).
+- **Weekly health check** row "Email subscriptions" (`scripts/email-monitor.js`, `subscriptionHealth()`): Resend domain still verified, active readers with this week's signups and unsubscribes, whether today's `qotd-<date>` broadcast was sent ("scheduled" is green until 06:30 HST; red when neither today's nor yesterday's exists), whether every post published since 2026-09-09 and older than two days has its `otc-<slug>` broadcast, that the Cloudflare cron started a run in the last 26 hours (red otherwise; only runs titled `(cron, token expires ...)` count, so a hand-started run cannot mask a dead cron) and that its token is not within 14 days of expiry (yellow) or expired (red), and that `GET /api/subscribe` still answers 405. Needs `RESEND_API_KEY` + `RESEND_SEGMENT_ID` (yellow without them).
 - **Weekly GA4 email** section "Email subscribers": the site-side funnel from the GA4 events (`subscribe_opened` → `subscribe_submitted` → `subscribe_confirmed`, Hawaiʻi-scoped) and the Resend list (active readers, new in 7 and 28 days, unsubscribed).
 - **Rolling `email-failed` issue**: either email workflow opens or updates it when a run fails and the next successful run closes it; the health check rolls it up under "Automated alerts".
 - Pure verdict functions are unit-tested in `tests/email-monitor.test.js`.
@@ -1165,8 +1167,8 @@ npm test
 | Change Summary 5-year view renders one row per metric (27 rows) | Missing metric in `AREA_ORDER` (js/fyc.js) |
 | Change Summary 5-year H1 shows "5 years" and broadband is included | Dropdown wiring, span inference, or exclusion filter regressed |
 | Change Summary 10-year view loads without JS errors | JS errors on `/ten-year-change/` page |
-| Change Summary 10-year view excludes broadband (renders 25 rows, no broadband in rank table) | 10-year shell missing, short-span exclusion filter regressed, or broadband data changed |
-| Change Summary 15/20/25-year views render expected row counts (21/14/10) | Span coverage changed: recompute exclusion table in docs |
+| Change Summary 10-year view excludes broadband (renders 26 rows, no broadband in rank table) | 10-year shell missing, short-span exclusion filter regressed, or broadband data changed |
+| Change Summary 15/20/25-year views render expected row counts (24/17/11) | A metric crossed a view's threshold: name it, check its base year is sound (`MIN_BASE_YEAR`), then update the count and the coverage table |
 
 ### CI
 
