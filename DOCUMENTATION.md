@@ -803,7 +803,7 @@ The footer paragraph carries `id="last-updated"` so the XLSX export (`downloadDa
 2. Runs `build-state-data.js` (50-state federal-API fetcher), after `npm ci` (the HUD PIT and NCES ACGR fetchers parse Excel with the `xlsx` devDependency, which the old `npm install --production` skipped until 2026-12-07). A fetcher that skips for a missing key or returns no data opens a `data-drift` issue (metrics with `nextUpdate: "Discontinued"` excepted)
 3. Runs `build-county-data.js` (4-county aggregator)
 4. Runs `recompute-data.js` to derive `data.js` from `state-data.js` (HI series + 50-state medianSeries)
-5. Runs `update-monthly.js` to refresh the 4 metrics with monthly callouts (UR, LFP, electricity price, renewables share)
+5. Runs `update-monthly.js` to refresh the 4 metrics with monthly callouts (UR, LFP, electricity price, renewables share). BLS and EIA fail independently: a blocked source keeps its last monthly value and logs a warning; the step fails only if neither answers
 6. Runs `update-narrative-years.js --apply` so stale "in YYYY" stamps in narratives auto-bump
 7. Runs `update-about-years.js` for the Metric Registry year ranges and next-update dates. An annual release past its month without its data year prints "Delayed" rather than rolling to next year; `nextUpdate: "Discontinued"` prints as such; a row that no longer matches its `metric` name fails the script
 8. Runs `generate-og-pages.py` to regenerate OG images + stub pages

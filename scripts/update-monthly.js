@@ -173,8 +173,16 @@ function writeToDataJs(results) {
 async function main() {
     console.log('=== Monthly Data Update ===\n');
 
-    const [bls, eia] = await Promise.all([fetchBLS(), fetchEIA()]);
-    const results = { ...bls, ...eia };
+    // Each source stands alone: EIA refusing requests on 2026-12-28 used to
+    // reject the pair and end the whole monthly refresh with no PR. A failed
+    // source keeps its last monthly value; the run fails only if none answer.
+    const sources = { BLS: fetchBLS, EIA: fetchEIA };
+    const settled = await Promise.allSettled(Object.values(sources).map(f => f()));
+    const results = {};
+    settled.forEach((r, i) => {
+        if (r.status === 'fulfilled') Object.assign(results, r.value);
+        else console.log(`::warning::${Object.keys(sources)[i]} monthly fetch failed, keeping previous values: ${r.reason.message}`);
+    });
 
     console.log('\nValidating...');
     validate(results);
