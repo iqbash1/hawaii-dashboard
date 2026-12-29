@@ -81,7 +81,7 @@ async function fetchPceDeflator() {
         + '&method=GetData&datasetname=NIPA&TableName=T20304&Frequency=A'
         + '&Year=ALL&ResultFormat=JSON';
     try {
-        const res = await fetch(url);
+        const res = await fetchRetry(url);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
         const rows = json?.BEAAPI?.Results?.Data;
@@ -183,8 +183,22 @@ const ACS_YEARS = (() => {
     return years;
 })();
 
+/**
+ * fetch() that retries a busy server (429/5xx) twice. BEA returned 503 to about
+ * one request in four on 2026-12-29 and a single unretried call ended the whole
+ * monthly refresh. 404 is returned at once: it means a year is not published.
+ */
+async function fetchRetry(url) {
+    for (let attempt = 1; ; attempt++) {
+        const res = await fetch(url);
+        if ((res.status !== 429 && res.status < 500) || attempt === 3) return res;
+        console.warn(`  HTTP ${res.status}, retrying in ${2 * attempt}s...`);
+        await new Promise(r => setTimeout(r, 2000 * attempt));
+    }
+}
+
 async function fetchJSON(url) {
-    const res = await fetch(url);
+    const res = await fetchRetry(url);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     // Detect HTML responses (API outage / maintenance / gateway error page
     // served with 200 OK) before .json() throws a generic "Unexpected token <".

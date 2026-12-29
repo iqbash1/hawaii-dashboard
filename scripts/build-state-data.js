@@ -1093,10 +1093,8 @@ async function fetchUnshelteredHomelessRate() {
         const beaUrl = `https://apps.bea.gov/api/data?UserID=${KEYS.BEA}`
             + `&method=GetData&datasetname=Regional&TableName=SAINC1&LineCode=2`
             + `&Year=${yearList}&GeoFips=STATE&ResultFormat=JSON`;
-        const beaRes = await fetch(beaUrl);
-        if (!beaRes.ok) throw new Error(`BEA SAINC1 HTTP ${beaRes.status}`);
-        const beaJson = await beaRes.json();
-        const beaData = beaJson.BEAAPI?.Results?.Data;
+        const beaJson = await fetchJSON(beaUrl); // retries BEA's intermittent 503s
+        const beaData = beaJson?.BEAAPI?.Results?.Data;
         if (!beaData) throw new Error('BEA SAINC1: no Data array');
         const pops = {}; // year → state → population
         const stateSet = new Set(Object.values(HUD_ABBR_TO_STATE));
