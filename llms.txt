@@ -16,9 +16,9 @@ The Hawaiʻi Dashboard tracks 27 metrics across 5 policy areas, comparing Hawai�
 Latest Hawaiʻi figure and 50-state rank for each metric, regenerated from the dashboard data on every refresh. Each metric page is readable without JavaScript and carries schema.org Dataset markup; each CSV is long-format (year, state, value) across all 50 states.
 
 ### Safety & Health
-1. **Violent Crime Rate**: Hawaiʻi 214 per 100K in 2025, ranked #8 of 50 states (#1 = best). Counts murder, non-negligent manslaughter, rape, robbery, and aggravated assault. Rate per 100,000 residents. Source: FBI Crime Data Explorer.
+1. **Violent Crime Rate**: Hawaiʻi 220 per 100K in 2025, ranked #9 of 50 states (#1 = best). Counts murder, non-negligent manslaughter, rape, robbery, and aggravated assault. Rate per 100,000 residents. Source: FBI Crime Data Explorer.
    Page: https://hawaiidashboard.org/c/violent_crime_rate/ | State CSV: https://hawaiidashboard.org/data/violent_crime_rate_state.csv
-2. **Property Crime Rate**: Hawaiʻi 1,682 per 100K in 2025, ranked #35 of 50 states (#1 = best). Counts burglary, larceny-theft, and motor vehicle theft. Rate per 100,000 residents. Source: FBI Crime Data Explorer.
+2. **Property Crime Rate**: Hawaiʻi 1,704 per 100K in 2025, ranked #36 of 50 states (#1 = best). Counts burglary, larceny-theft, and motor vehicle theft. Rate per 100,000 residents. Source: FBI Crime Data Explorer.
    Page: https://hawaiidashboard.org/c/property_crime_rate/ | State CSV: https://hawaiidashboard.org/data/property_crime_rate_state.csv
 3. **Primary Care Physicians (civilian)**: Hawaiʻi 92 per 100K in 2023, ranked #7 of 50 states (#1 = best). Non-federal primary care doctors (MDs and DOs) per 100,000 civilians, counting all primary care specialties. Source: HRSA Area Health Resource File.
    Page: https://hawaiidashboard.org/c/pcp_per_100k/ | State CSV: https://hawaiidashboard.org/data/pcp_per_100k_state.csv
@@ -46,7 +46,7 @@ Latest Hawaiʻi figure and 50-state rank for each metric, regenerated from the d
    Page: https://hawaiidashboard.org/c/labor_force_participation/ | State CSV: https://hawaiidashboard.org/data/labor_force_participation_state.csv | County CSV: https://hawaiidashboard.org/data/labor_force_participation_county.csv
 13. **Labor Productivity**: Hawaiʻi 111.2 in 2025, ranked #37 of 50 states (#1 = best). Real economic output per hour worked, measuring how efficiently the workforce produces goods and services. Values show output relative to the 2017 level (100 = same as 2017). Source: Bureau of Labor Statistics.
    Page: https://hawaiidashboard.org/c/labor_productivity/ | State CSV: https://hawaiidashboard.org/data/labor_productivity_state.csv
-14. **Per Capita Income (real)**: Hawaiʻi $52K in 2024, fifth-lowest in the nation (#46 of 50 states, #1 = best). Total personal income per resident in constant 2017 dollars, adjusted for both regional price differences and national inflation so states and years can be compared on equal footing. Source: BEA.
+14. **Per Capita Income (real)**: Hawaiʻi $55K in 2025, ranked #38 of 50 states (#1 = best). Total personal income per resident in constant 2017 dollars, adjusted for both regional price differences and national inflation so states and years can be compared on equal footing. Source: BEA.
    Page: https://hawaiidashboard.org/c/real_per_capita_income/ | State CSV: https://hawaiidashboard.org/data/real_per_capita_income_state.csv | County CSV: https://hawaiidashboard.org/data/real_per_capita_income_county.csv
 15. **Income Inequality**: Hawaiʻi 45.2 in 2025, ranked #11 of 50 states (#1 = best). How evenly household income is spread, measured by the Gini index on a 0-to-100 scale. 0 would mean every household earns exactly the same; 100 would mean a single household earns everything. A higher number means a wider gap between the top and bottom earners. Source: Census ACS.
    Page: https://hawaiidashboard.org/c/gini_index/ | State CSV: https://hawaiidashboard.org/data/gini_index_state.csv
@@ -76,7 +76,7 @@ Latest Hawaiʻi figure and 50-state rank for each metric, regenerated from the d
    Page: https://hawaiidashboard.org/c/rainy_day_fund_pct/ | State CSV: https://hawaiidashboard.org/data/rainy_day_fund_pct_state.csv
 26. **Voter Participation Rate**: Hawaiʻi 37.0% in 2026, second-lowest in the nation (#49 of 50 states, #1 = best). Share of eligible voters (citizens age 18+, excluding those barred from voting) who cast a ballot in the general election. Source: US Elections Project.
    Page: https://hawaiidashboard.org/c/voter_participation_rate/ | State CSV: https://hawaiidashboard.org/data/voter_participation_rate_state.csv
-27. **Net Migration**: Hawaiʻi -61.9 per 10K in 2025, second-lowest in the nation (#49 of 50 states, #1 = best). Net inflow of U.S. residents moving from other states, per 10,000 residents; positive means more arrivals than departures. Source: Census PEP.
+27. **Net Migration**: Hawaiʻi -37.2 per 10K in 2026, ranked #44 of 50 states (#1 = best). Net inflow of U.S. residents moving from other states, per 10,000 residents; positive means more arrivals than departures. Source: Census PEP.
    Page: https://hawaiidashboard.org/c/net_domestic_migration_rate/ | State CSV: https://hawaiidashboard.org/data/net_domestic_migration_rate_state.csv | County CSV: https://hawaiidashboard.org/data/net_domestic_migration_rate_county.csv
 <!-- /generated:metrics -->
 

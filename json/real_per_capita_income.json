@@ -6,13 +6,13 @@
  "unit_label": "constant 2017 dollars, per person",
  "higher_is_better": true,
  "hawaii": {
-  "year": "2024",
-  "value": 52272,
-  "display": "$52K",
-  "rank": 46,
+  "year": "2025",
+  "value": 55323,
+  "display": "$55K",
+  "rank": 38,
   "of": 50
  },
- "median_50_states": 58246,
+ "median_50_states": 59490.5,
  "source": "BEA",
  "page_url": "https://hawaiidashboard.org/c/real_per_capita_income/",
  "json_url": "https://hawaiidashboard.org/json/real_per_capita_income.json",
@@ -30,83 +30,88 @@
   },
   {
    "year": "2009",
-   "value": 41102,
+   "value": 41112,
    "display": "$41K"
   },
   {
    "year": "2010",
-   "value": 41904,
+   "value": 41919,
    "display": "$42K"
   },
   {
    "year": "2011",
-   "value": 41967,
+   "value": 41979,
    "display": "$42K"
   },
   {
    "year": "2012",
-   "value": 42532,
+   "value": 42542,
    "display": "$43K"
   },
   {
    "year": "2013",
-   "value": 40531,
+   "value": 40543,
    "display": "$41K"
   },
   {
    "year": "2014",
-   "value": 42363,
+   "value": 42375,
    "display": "$42K"
   },
   {
    "year": "2015",
-   "value": 43533,
+   "value": 43542,
    "display": "$44K"
   },
   {
    "year": "2016",
-   "value": 45054,
+   "value": 45063,
    "display": "$45K"
   },
   {
    "year": "2017",
-   "value": 45829,
+   "value": 45836,
    "display": "$46K"
   },
   {
    "year": "2018",
-   "value": 45636,
+   "value": 45642,
    "display": "$46K"
   },
   {
    "year": "2019",
-   "value": 46712,
+   "value": 46719,
    "display": "$47K"
   },
   {
    "year": "2020",
-   "value": 48228,
+   "value": 48240,
    "display": "$48K"
   },
   {
    "year": "2021",
-   "value": 50046,
+   "value": 50122,
    "display": "$50K"
   },
   {
    "year": "2022",
-   "value": 49022,
+   "value": 49195,
    "display": "$49K"
   },
   {
    "year": "2023",
-   "value": 50923,
+   "value": 51190,
    "display": "$51K"
   },
   {
    "year": "2024",
-   "value": 52272,
-   "display": "$52K"
+   "value": 52961,
+   "display": "$53K"
+  },
+  {
+   "year": "2025",
+   "value": 55323,
+   "display": "$55K"
   }
  ],
  "median_series": [
@@ -117,403 +122,408 @@
   },
   {
    "year": "2009",
-   "value": 44299.5,
+   "value": 44298.5,
    "display": "$44K"
   },
   {
    "year": "2010",
-   "value": 44428,
+   "value": 44440.5,
    "display": "$44K"
   },
   {
    "year": "2011",
-   "value": 45605,
+   "value": 45602,
    "display": "$46K"
   },
   {
    "year": "2012",
-   "value": 46462,
+   "value": 46473,
    "display": "$46K"
   },
   {
    "year": "2013",
-   "value": 46298.5,
+   "value": 46289,
    "display": "$46K"
   },
   {
    "year": "2014",
-   "value": 47210.5,
+   "value": 47225,
    "display": "$47K"
   },
   {
    "year": "2015",
-   "value": 48939,
+   "value": 48952,
    "display": "$49K"
   },
   {
    "year": "2016",
-   "value": 48719,
+   "value": 48709,
    "display": "$49K"
   },
   {
    "year": "2017",
-   "value": 49632,
+   "value": 49631,
    "display": "$50K"
   },
   {
    "year": "2018",
-   "value": 50577,
+   "value": 50574.5,
    "display": "$51K"
   },
   {
    "year": "2019",
-   "value": 52163.5,
+   "value": 52157,
    "display": "$52K"
   },
   {
    "year": "2020",
-   "value": 54987.5,
+   "value": 54988,
    "display": "$55K"
   },
   {
    "year": "2021",
-   "value": 57162.5,
+   "value": 57304.5,
    "display": "$57K"
   },
   {
    "year": "2022",
-   "value": 56194,
+   "value": 55962.5,
    "display": "$56K"
   },
   {
    "year": "2023",
-   "value": 57114,
+   "value": 57393.5,
    "display": "$57K"
   },
   {
    "year": "2024",
-   "value": 58246,
-   "display": "$58K"
+   "value": 58601.5,
+   "display": "$59K"
+  },
+  {
+   "year": "2025",
+   "value": 59490.5,
+   "display": "$59K"
   }
  ],
  "rankings": {
-  "year": "2024",
+  "year": "2025",
   "states": [
    {
     "rank": 1,
-    "state": "Wyoming",
-    "value": 75501,
-    "display": "$76K"
+    "state": "Connecticut",
+    "value": 77601,
+    "display": "$78K"
    },
    {
     "rank": 2,
-    "state": "Connecticut",
-    "value": 74254,
-    "display": "$74K"
+    "state": "Wyoming",
+    "value": 76658,
+    "display": "$77K"
    },
    {
     "rank": 3,
     "state": "Massachusetts",
-    "value": 71629,
-    "display": "$72K"
+    "value": 72992,
+    "display": "$73K"
    },
    {
     "rank": 4,
     "state": "South Dakota",
-    "value": 69153,
-    "display": "$69K"
+    "value": 68487,
+    "display": "$68K"
    },
    {
     "rank": 5,
-    "state": "Nebraska",
-    "value": 65297,
-    "display": "$65K"
+    "state": "North Dakota",
+    "value": 66964,
+    "display": "$67K"
    },
    {
     "rank": 6,
-    "state": "North Dakota",
-    "value": 65271,
-    "display": "$65K"
+    "state": "New Hampshire",
+    "value": 66650,
+    "display": "$67K"
    },
    {
     "rank": 7,
-    "state": "Colorado",
-    "value": 65223,
-    "display": "$65K"
+    "state": "New York",
+    "value": 66358,
+    "display": "$66K"
    },
    {
     "rank": 8,
-    "state": "New Hampshire",
-    "value": 64632,
-    "display": "$65K"
+    "state": "Colorado",
+    "value": 65812,
+    "display": "$66K"
    },
    {
     "rank": 9,
-    "state": "Washington",
-    "value": 64421,
-    "display": "$64K"
+    "state": "Nebraska",
+    "value": 65114,
+    "display": "$65K"
    },
    {
     "rank": 10,
-    "state": "New York",
-    "value": 64153,
-    "display": "$64K"
+    "state": "Washington",
+    "value": 64751,
+    "display": "$65K"
    },
    {
     "rank": 11,
-    "state": "New Jersey",
-    "value": 63142,
-    "display": "$63K"
+    "state": "California",
+    "value": 64482,
+    "display": "$64K"
    },
    {
     "rank": 12,
-    "state": "California",
-    "value": 63028,
-    "display": "$63K"
+    "state": "New Jersey",
+    "value": 64433,
+    "display": "$64K"
    },
    {
     "rank": 13,
-    "state": "Minnesota",
-    "value": 62039,
-    "display": "$62K"
+    "state": "Virginia",
+    "value": 64304,
+    "display": "$64K"
    },
    {
     "rank": 14,
-    "state": "Virginia",
-    "value": 61914,
-    "display": "$62K"
+    "state": "Maryland",
+    "value": 62537,
+    "display": "$63K"
    },
    {
     "rank": 15,
-    "state": "Maryland",
-    "value": 61111,
-    "display": "$61K"
+    "state": "Illinois",
+    "value": 62518,
+    "display": "$63K"
    },
    {
     "rank": 16,
-    "state": "Illinois",
-    "value": 60333,
-    "display": "$60K"
+    "state": "Minnesota",
+    "value": 61964,
+    "display": "$62K"
    },
    {
     "rank": 17,
     "state": "Alaska",
-    "value": 60272,
-    "display": "$60K"
+    "value": 61078,
+    "display": "$61K"
    },
    {
     "rank": 18,
-    "state": "Iowa",
-    "value": 60144,
-    "display": "$60K"
+    "state": "Vermont",
+    "value": 60991,
+    "display": "$61K"
    },
    {
     "rank": 19,
-    "state": "Montana",
-    "value": 59203,
-    "display": "$59K"
+    "state": "Pennsylvania",
+    "value": 60883,
+    "display": "$61K"
    },
    {
     "rank": 20,
-    "state": "Kansas",
-    "value": 59172,
-    "display": "$59K"
+    "state": "Florida",
+    "value": 60583,
+    "display": "$61K"
    },
    {
     "rank": 21,
-    "state": "Vermont",
-    "value": 58893,
-    "display": "$59K"
+    "state": "Missouri",
+    "value": 60498,
+    "display": "$60K"
    },
    {
     "rank": 22,
-    "state": "Oklahoma",
-    "value": 58692,
-    "display": "$59K"
+    "state": "Wisconsin",
+    "value": 60107,
+    "display": "$60K"
    },
    {
     "rank": 23,
-    "state": "Pennsylvania",
-    "value": 58620,
-    "display": "$59K"
+    "state": "Oklahoma",
+    "value": 59769,
+    "display": "$60K"
    },
    {
     "rank": 24,
-    "state": "Tennessee",
-    "value": 58582,
-    "display": "$59K"
+    "state": "Kansas",
+    "value": 59686,
+    "display": "$60K"
    },
    {
     "rank": 25,
-    "state": "Wisconsin",
-    "value": 58273,
-    "display": "$58K"
+    "state": "Texas",
+    "value": 59684,
+    "display": "$60K"
    },
    {
     "rank": 26,
-    "state": "Texas",
-    "value": 58219,
-    "display": "$58K"
+    "state": "Iowa",
+    "value": 59297,
+    "display": "$59K"
    },
    {
     "rank": 27,
-    "state": "Missouri",
-    "value": 57850,
-    "display": "$58K"
+    "state": "Montana",
+    "value": 58757,
+    "display": "$59K"
    },
    {
     "rank": 28,
-    "state": "Maine",
-    "value": 57480,
-    "display": "$57K"
+    "state": "Tennessee",
+    "value": 58711,
+    "display": "$59K"
    },
    {
     "rank": 29,
-    "state": "Florida",
-    "value": 57131,
-    "display": "$57K"
+    "state": "North Carolina",
+    "value": 58419,
+    "display": "$58K"
    },
    {
     "rank": 30,
-    "state": "Louisiana",
-    "value": 56789,
-    "display": "$57K"
+    "state": "Maine",
+    "value": 58311,
+    "display": "$58K"
    },
    {
     "rank": 31,
-    "state": "Nevada",
-    "value": 56503,
-    "display": "$57K"
+    "state": "Rhode Island",
+    "value": 58239,
+    "display": "$58K"
    },
    {
     "rank": 32,
-    "state": "North Carolina",
-    "value": 56310,
-    "display": "$56K"
+    "state": "Ohio",
+    "value": 57933,
+    "display": "$58K"
    },
    {
     "rank": 33,
-    "state": "Ohio",
-    "value": 56232,
-    "display": "$56K"
+    "state": "Louisiana",
+    "value": 57652,
+    "display": "$58K"
    },
    {
     "rank": 34,
-    "state": "Rhode Island",
-    "value": 55878,
-    "display": "$56K"
+    "state": "Nevada",
+    "value": 57376,
+    "display": "$57K"
    },
    {
     "rank": 35,
     "state": "Indiana",
-    "value": 55562,
-    "display": "$56K"
+    "value": 56716,
+    "display": "$57K"
    },
    {
     "rank": 36,
-    "state": "Oregon",
-    "value": 55451,
-    "display": "$55K"
+    "state": "Arkansas",
+    "value": 56577,
+    "display": "$57K"
    },
    {
     "rank": 37,
-    "state": "Arkansas",
-    "value": 55219,
-    "display": "$55K"
+    "state": "Michigan",
+    "value": 55835,
+    "display": "$56K"
    },
    {
     "rank": 38,
-    "state": "Delaware",
-    "value": 55185,
+    "state": "Hawaiʻi",
+    "value": 55323,
     "display": "$55K"
    },
    {
     "rank": 39,
-    "state": "Utah",
-    "value": 55116,
+    "state": "Delaware",
+    "value": 55125,
     "display": "$55K"
    },
    {
     "rank": 40,
-    "state": "Michigan",
-    "value": 53569,
-    "display": "$54K"
+    "state": "Oregon",
+    "value": 54937,
+    "display": "$55K"
    },
    {
     "rank": 41,
-    "state": "Georgia",
-    "value": 52952,
-    "display": "$53K"
+    "state": "Utah",
+    "value": 54555,
+    "display": "$55K"
    },
    {
     "rank": 42,
-    "state": "Arizona",
-    "value": 52890,
-    "display": "$53K"
+    "state": "South Carolina",
+    "value": 54442,
+    "display": "$54K"
    },
    {
     "rank": 43,
-    "state": "Idaho",
-    "value": 52816,
-    "display": "$53K"
+    "state": "Georgia",
+    "value": 53864,
+    "display": "$54K"
    },
    {
     "rank": 44,
-    "state": "South Carolina",
-    "value": 52463,
-    "display": "$52K"
+    "state": "Arizona",
+    "value": 53261,
+    "display": "$53K"
    },
    {
     "rank": 45,
     "state": "Kentucky",
-    "value": 52290,
-    "display": "$52K"
+    "value": 52891,
+    "display": "$53K"
    },
    {
     "rank": 46,
-    "state": "Hawaiʻi",
-    "value": 52272,
-    "display": "$52K"
+    "state": "West Virginia",
+    "value": 52594,
+    "display": "$53K"
    },
    {
     "rank": 47,
     "state": "Alabama",
-    "value": 52216,
+    "value": 52479,
     "display": "$52K"
    },
    {
     "rank": 48,
     "state": "New Mexico",
-    "value": 51121,
-    "display": "$51K"
+    "value": 52349,
+    "display": "$52K"
    },
    {
     "rank": 49,
-    "state": "West Virginia",
-    "value": 50051,
-    "display": "$50K"
+    "state": "Idaho",
+    "value": 52010,
+    "display": "$52K"
    },
    {
     "rank": 50,
     "state": "Mississippi",
-    "value": 48465,
-    "display": "$48K"
+    "value": 48824,
+    "display": "$49K"
    }
   ]
  },
  "counties": {
-  "year": "2024",
+  "year": "2025",
   "values": {
-   "Honolulu": 55401,
-   "Hawaiʻi": 42851,
-   "Maui": 50650,
-   "Kauaʻi": 49971
+   "Honolulu": 57015,
+   "Hawaiʻi": 44035,
+   "Maui": 60774,
+   "Kauaʻi": 51407
   },
   "display": {
-   "Honolulu": "$55K",
-   "Hawaiʻi": "$43K",
-   "Maui": "$51K",
-   "Kauaʻi": "$50K"
+   "Honolulu": "$57K",
+   "Hawaiʻi": "$44K",
+   "Maui": "$61K",
+   "Kauaʻi": "$51K"
   }
  }
 }
