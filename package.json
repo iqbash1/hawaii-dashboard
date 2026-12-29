@@ -54,7 +54,7 @@
   "devDependencies": {
     "@google-analytics/data": "^7.4.1",
     "eslint": "^10.17.0",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "nodemailer": "^10.6.7",
     "xlsx": "^0.18.5"
   }
