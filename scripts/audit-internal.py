@@ -310,18 +310,12 @@ def phase4(data, state_data):
         if top4 != expected_top4:
             add("phase4", "P0", "expensive-states",
                 f"top-4 should be {expected_top4}; data ranks {top4}")
-    # Real per capita income $52,272 fifth-from-bottom
-    rpci = data["real_per_capita_income"]
-    hi_inc = rpci["hawaii"].get("2024")
-    if hi_inc is not None:
-        if hi_inc != 52272:
-            add("phase4", "P0", "expensive-states",
-                f"post says real per capita income $52,272 but data has ${hi_inc}")
-    # Income rank #46 (claim is "fifth-from-bottom" meaning rank 46 of 50)
-    rpci_rank = expected_rank(data, state_data, "real_per_capita_income")
-    if rpci_rank is not None and rpci_rank != 46:
+    # Dollar figure for 2024, read from the post. Income ranks for every table
+    # row are checked against facts.json by audit-otc-numbers.js.
+    hi_inc = data["real_per_capita_income"]["hawaii"].get("2024")
+    if hi_inc is not None and f"${hi_inc:,}" not in text:
         add("phase4", "P0", "expensive-states",
-            f"post says income rank #46 but expected rank is #{rpci_rank}")
+            f"post does not state 2024 real per capita income ${hi_inc:,}")
 
     # Post 2: Renewables / prices
     p = ROOT / "off-the-charts/renewables-prices/index.html"

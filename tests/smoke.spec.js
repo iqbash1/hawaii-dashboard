@@ -362,13 +362,14 @@ test.describe('Change Summary: longer-window views (15/20/25)', () => {
     //   2026-12: 2025 ACS data: uninsured_rate (2010+) joins 15y; ba_or_higher_pct,
     //            renter_cost_burden_pct and home_price_to_income (2005+) join 20y.
     //            road_poor_pct stays out of 20y and 25y (MIN_BASE_YEAR in fyc.js).
+    //            2026 PEP data: net_domestic_migration_rate (2001+) joins 25y.
     // A failure here on a data refresh PR is a real question, not noise: name the
     // metric that crossed and check its base year is sound before editing a count.
     // Update these values whenever a metric crosses an inclusion threshold.
     const EXPECTED = [
         { path: '/fifteen-year-change/',   label: '15 years', rows: 24 },
         { path: '/twenty-year-change/',    label: '20 years', rows: 17 },
-        { path: '/twenty-five-year-change/', label: '25 years', rows: 11 },
+        { path: '/twenty-five-year-change/', label: '25 years', rows: 12 },
     ];
     for (const { path, label, rows } of EXPECTED) {
         test(`${path} loads without JS errors and shows ${rows} rows`, async ({ page }) => {

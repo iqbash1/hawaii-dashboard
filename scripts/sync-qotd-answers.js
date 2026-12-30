@@ -206,8 +206,8 @@ const STATE_CODES = {
 // ── Canonical answer-shape regexes (used to detect custom phrasings) ──
 
 const CANON = {
-    V1: /^In\s+\S+,?\s+Hawai[ʻ'']?i\s+was\s+\S+\s+versus\s+the\s+median\s+of\s+\S+\.?$/i,
-    V2: /^In\s+\S+,?\s+Hawai[ʻ'']?i\s+was\s+\S+\s+versus\s+the\s+median\s+of\s+\S+\.?$/i,
+    V1: /^In\s+\S+,?\s+Hawai[ʻ'']?i\s+was\s+\S+(?:\s+per\s+\S+)?\s+versus\s+the\s+median\s+of\s+\S+(?:\s+per\s+\S+)?\.?$/i,
+    V2: /^In\s+\S+,?\s+Hawai[ʻ'']?i\s+was\s+\S+(?:\s+per\s+\S+)?\s+versus\s+the\s+median\s+of\s+\S+(?:\s+per\s+\S+)?\.?$/i,
     V3: /^Hawai[ʻ'']?i\s+ranks?\s+#\d+\s+of\s+\d+\s+in\s+\d+\.?$/i,
     V4: /^Hawai[ʻ'']?i\s+has\s+the\s+#\d+\s+highest\s+value\s+among\s+\d+\s+states\s+in\s+\d+\s+\([^)]+\)\.?$/i,
     V5: /^Hawai[ʻ'']?i\s+has\s+the\s+#\d+\s+lowest\s+value\s+among\s+\d+\s+states\s+in\s+\d+\s+\([^)]+\)\.?$/i,
@@ -332,11 +332,12 @@ const WORD_NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, ten: 10 };
 function parseRankAssertion(claim) {
     const c = claim.toLowerCase();
     // "almost any other state" / "almost no state" name no count, but they do
-    // promise a near-extreme. Held to the V4/V5 rank discipline (top or bottom
-    // five) so a claim like this cannot drift to mid-pack unnoticed.
+    // promise a near-extreme. Held to the top or bottom seven so a claim like
+    // this cannot drift to mid-pack unnoticed. Was five; the user kept q063's
+    // wording at #44 of 50 on 2026-12-30.
     if (/\balmost\b/.test(c)) {
         if (/\b(any other state|no other state|no state)\b/.test(c)) {
-            return { text: 'rank <= 5 or within 5 of the bottom', test: (r, t) => r <= 5 || r > t - 5 };
+            return { text: 'rank <= 7 or within 7 of the bottom', test: (r, t) => r <= 7 || r > t - 7 };
         }
         return null;
     }

@@ -35,7 +35,7 @@
     { "metric": "property_crime_rate", "kind": "growthPct", "state": "Hawaii", "window": ["2015", "2025"], "as": "{a0}%", "note": "HI property-crime decade decline (abs)" },
     { "metric": "property_crime_rate", "kind": "rank", "state": "Hawaii", "year": "2022", "as": "#{n0}", "note": "HI property-crime rank 2022 (still #45 when the late drop began)" },
     { "metric": "property_crime_rate", "kind": "growthPct", "state": "Hawaii", "window": ["2022", "2025"], "as": "{a0}%", "note": "HI property-crime decline since 2022 (abs)" },
-    { "metric": "property_crime_rate", "kind": "growthRank", "state": "Hawaii", "window": ["2022", "2025"], "within": 3, "as": "one of the three largest drops of any state", "note": "#2 of 50 in the first 2025 vintage, 0.2 points ahead of Idaho #3; bracket wording so a revision cannot flip it" }
+    { "metric": "property_crime_rate", "kind": "growthRank", "state": "Hawaii", "window": ["2022", "2025"], "within": 5, "as": "one of the five largest drops of any state", "note": "#2 of 50 in the first 2025 vintage, #4 after the Dec 2026 revision; bracket wording" }
   ],
   "florida-rent-burden": [
     { "metric": "renter_cost_burden_pct", "kind": "rank", "state": "Hawaii", "year": "2024", "as": "#{n0}", "note": "HI rent-burden rank" },
@@ -46,10 +46,10 @@
   ],
   "expensive-states": [
     { "metric": "home_price_to_income", "kind": "value", "state": "Hawaii", "year": "2024", "as": "{n1}", "note": "HI home price-to-income ratio" },
-    { "metric": "real_per_capita_income", "kind": "rank", "state": "Hawaii", "year": "2024", "as": "#{n0}", "note": "HI income-per-person rank" },
-    { "metric": "real_per_capita_income", "kind": "rank", "state": "California", "year": "2024", "as": "#{n0}", "note": "California income rank" },
-    { "metric": "real_per_capita_income", "kind": "rank", "state": "Washington", "year": "2024", "as": "#{n0}", "note": "Washington income rank" },
-    { "metric": "real_per_capita_income", "kind": "rank", "state": "Colorado", "year": "2024", "as": "#{n0}", "note": "Colorado income rank" }
+    { "metric": "real_per_capita_income", "kind": "rank", "state": "Hawaii", "year": "2024", "as": "Hawaiʻi 8.7 #{n0}", "note": "HI income-per-person rank" },
+    { "metric": "real_per_capita_income", "kind": "rank", "state": "California", "year": "2024", "as": "California 7.6 #{n0}", "note": "California income rank" },
+    { "metric": "real_per_capita_income", "kind": "rank", "state": "Washington", "year": "2024", "as": "Washington 6.1 #{n0}", "note": "Washington income rank" },
+    { "metric": "real_per_capita_income", "kind": "rank", "state": "Colorado", "year": "2024", "as": "Colorado 5.9 #{n0}", "note": "Colorado income rank" }
   ],
   "common-incomes-uncommon-costs": [
     { "metric": "gini_index", "kind": "rank", "state": "Hawaii", "year": "2024", "as": "{n0}th best", "note": "HI income-equality rank (spine)" }

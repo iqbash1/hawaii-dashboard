@@ -565,7 +565,7 @@ A standalone summary page for policymakers, linked from the top nav as "Summary.
 | 10-year | 26 | broadband |
 | 15-year | 24 | broadband, pcp, acgr |
 | 20-year | 17 | + uninsured, homeless, real-pci, food-insecurity, labor-productivity, gini; roads (base year floor) |
-| 25-year | 11 | + ba-or-higher, renter-burden, home-price, renewables, net-migration, naep math; roads (base year floor) |
+| 25-year | 12 | + ba-or-higher, renter-burden, home-price, renewables, naep math; roads (base year floor) |
 
 **Base year floor:** `MIN_BASE_YEAR` in `js/fyc.js` drops a metric from any view whose base year predates its usable data. `road_poor_pct` needs 2007 or later (FHWA's IRI reporting was not standardized before then), so it re-enters the 20-year view when 2027 data lands. It is keyed on the base year rather than the view, so new data cannot slide a bad base year into a view the list forgot.
 
@@ -1169,7 +1169,7 @@ npm test
 | Change Summary 5-year H1 shows "5 years" and broadband is included | Dropdown wiring, span inference, or exclusion filter regressed |
 | Change Summary 10-year view loads without JS errors | JS errors on `/ten-year-change/` page |
 | Change Summary 10-year view excludes broadband (renders 26 rows, no broadband in rank table) | 10-year shell missing, short-span exclusion filter regressed, or broadband data changed |
-| Change Summary 15/20/25-year views render expected row counts (24/17/11) | A metric crossed a view's threshold: name it, check its base year is sound (`MIN_BASE_YEAR`), then update the count and the coverage table |
+| Change Summary 15/20/25-year views render expected row counts (24/17/12) | A metric crossed a view's threshold: name it, check its base year is sound (`MIN_BASE_YEAR`), then update the count and the coverage table |
 
 ### CI
 
