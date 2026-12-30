@@ -635,9 +635,9 @@ const QOTD_QUESTIONS = [
   {
       "id": "q063",
       "slug": "hawaii-loses-bigger-share-of-residents-to-rest-of-country-than-any-other-state",
-      "claim": "Hawaiʻi is one of the 10 states losing the biggest share of residents to other states.",
+      "claim": "Hawaiʻi loses a bigger share of its residents to the rest of the country than almost any other state.",
       "correct": true,
-      "answer": "In 2026, Hawaiʻi had a net loss of 37.2 residents per 10,000 to other states, the 7th largest of any state.",
+      "answer": "In 2026, Hawaiʻi had a net loss of 37.2 residents per 10,000 to the rest of the country, the 7th largest of any state.",
       "chartUrl": "/r/net_domestic_migration_rate/",
       "metric": "net_domestic_migration_rate",
       "metricLabel": "Net Migration",

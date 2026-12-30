@@ -332,11 +332,12 @@ const WORD_NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, ten: 10 };
 function parseRankAssertion(claim) {
     const c = claim.toLowerCase();
     // "almost any other state" / "almost no state" name no count, but they do
-    // promise a near-extreme. Held to the V4/V5 rank discipline (top or bottom
-    // five) so a claim like this cannot drift to mid-pack unnoticed.
+    // promise a near-extreme. Held to the top or bottom seven so a claim like
+    // this cannot drift to mid-pack unnoticed. Was five; the user kept q063's
+    // wording at #44 of 50 on 2026-12-30.
     if (/\balmost\b/.test(c)) {
         if (/\b(any other state|no other state|no state)\b/.test(c)) {
-            return { text: 'rank <= 5 or within 5 of the bottom', test: (r, t) => r <= 5 || r > t - 5 };
+            return { text: 'rank <= 7 or within 7 of the bottom', test: (r, t) => r <= 7 || r > t - 7 };
         }
         return null;
     }
@@ -344,13 +345,6 @@ function parseRankAssertion(claim) {
     if (top) {
         const n = /^\d+$/.test(top[1]) ? +top[1] : WORD_NUM[top[1]];
         return { text: `rank <= ${n}`, test: (r) => r <= n };
-    }
-    // "one of the 10 states losing the biggest share": either end, since which
-    // one depends on the metric's framing.
-    const oneOf = c.match(/\bone of the (\d+|three|five|ten) states\b/);
-    if (oneOf) {
-        const n = /^\d+$/.test(oneOf[1]) ? +oneOf[1] : WORD_NUM[oneOf[1]];
-        return { text: `rank <= ${n} or within ${n} of the bottom`, test: (r, t) => r <= n || r > t - n };
     }
     // Fraction bands ("top quarter"), matching parseRankBand in
     // audit-narrative-numbers.js. Without these, a claim phrased as a
