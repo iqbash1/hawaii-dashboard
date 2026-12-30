@@ -15,6 +15,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { fetchEIAJson } = require('./eia-fetch');
 
 // Federal API endpoints (EIA in particular) serve a TLS chain that fails
 // Node's default verification on some macOS / CI builds. The state-data and
@@ -74,7 +75,7 @@ async function fetchEIA() {
 
     // Electricity price
     const priceUrl = `https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=${KEYS.EIA}&frequency=monthly&data[0]=price&facets[sectorid][]=RES&facets[stateid][]=HI&sort[0][column]=period&sort[0][direction]=desc&length=1`;
-    const priceJson = await (await fetch(priceUrl)).json();
+    const priceJson = await fetchEIAJson(priceUrl);
     const priceRow = priceJson.response.data[0];
     const [py, pm] = priceRow.period.split('-');
     results.residential_price_cpkwh = {
@@ -98,7 +99,7 @@ async function fetchEIA() {
     // directly is also cleaner: one number for renewable generation, no
     // chance of missing a subtype.
     const renUrl = `https://api.eia.gov/v2/electricity/electric-power-operational-data/data/?api_key=${KEYS.EIA}&frequency=monthly&data[0]=generation&facets[sectorid][]=99&facets[location][]=HI&facets[fueltypeid][]=ALL&facets[fueltypeid][]=REN&sort[0][column]=period&sort[0][direction]=desc&length=48`;
-    const renJson = await (await fetch(renUrl)).json();
+    const renJson = await fetchEIAJson(renUrl);
     const rows = renJson.response.data;
 
     // Group by period
