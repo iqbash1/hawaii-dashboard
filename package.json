@@ -55,7 +55,7 @@
     "@google-analytics/data": "^7.4.1",
     "eslint": "^10.17.0",
     "globals": "^17.15.1",
-    "nodemailer": "^10.6.7",
+    "nodemailer": "^11.3.0",
     "xlsx": "^0.18.5"
   }
 }
