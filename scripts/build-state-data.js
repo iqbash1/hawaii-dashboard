@@ -42,6 +42,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { fetchEIAJson } = require('./eia-fetch');
 
 // ---- API Keys ----
 const KEYS = {
@@ -752,7 +753,7 @@ async function fetchResidentialPrice() {
 
     try {
         const url = `https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=${KEYS.EIA}&frequency=annual&data[0]=price&facets[sectorid][]=RES&sort[0][column]=period&sort[0][direction]=desc&length=5000`;
-        const json = await fetchJSON(url);
+        const json = await fetchEIAJson(url);
         if (!json.response?.data) throw new Error('No EIA data');
 
         const data = {};
@@ -788,9 +789,9 @@ async function fetchRenewablesShare() {
         // This is identical to REN in years where REN exists (2003+) and extends coverage
         // back to 2001-2002 where the REN aggregate is not published.
         const [resAor, resHyc, resTotal] = await Promise.all([
-            fetchJSON(base + '&facets[fueltypeid][]=AOR'),
-            fetchJSON(base + '&facets[fueltypeid][]=HYC'),
-            fetchJSON(base + '&facets[fueltypeid][]=ALL'),
+            fetchEIAJson(base + '&facets[fueltypeid][]=AOR'),
+            fetchEIAJson(base + '&facets[fueltypeid][]=HYC'),
+            fetchEIAJson(base + '&facets[fueltypeid][]=ALL'),
         ]);
 
         if (!resAor.response?.data || !resHyc.response?.data || !resTotal.response?.data) throw new Error('No EIA data');

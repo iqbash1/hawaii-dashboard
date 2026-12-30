@@ -115,6 +115,7 @@ hawaii-dashboard/
 │   ├── email-monitor.js        # Read-only Resend view for the health check + GA4 email (readers, today's broadcast, post emails)
 │   ├── update-narrative-years.js # Finds stale year references in narratives
 │   ├── update-monthly.js       # Fetches latest BLS/EIA monthly data for 4 metrics
+│   ├── eia-fetch.js            # EIA requests via curl (EIA blocks Node clients since Dec 2026)
 │   ├── audit-metric.js         # Comprehensive per-metric audit (10 checks)
 │   ├── audit-links.js          # HTTP link checker for all URLs in data.js
 │   ├── audit-narrative-numbers.js  # Scans every numeric claim in narratives against data; --gate --gate-new exits 1 on mismatch
