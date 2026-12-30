@@ -206,8 +206,8 @@ const STATE_CODES = {
 // ── Canonical answer-shape regexes (used to detect custom phrasings) ──
 
 const CANON = {
-    V1: /^In\s+\S+,?\s+Hawai[ʻ'']?i\s+was\s+\S+\s+versus\s+the\s+median\s+of\s+\S+\.?$/i,
-    V2: /^In\s+\S+,?\s+Hawai[ʻ'']?i\s+was\s+\S+\s+versus\s+the\s+median\s+of\s+\S+\.?$/i,
+    V1: /^In\s+\S+,?\s+Hawai[ʻ'']?i\s+was\s+\S+(?:\s+per\s+\S+)?\s+versus\s+the\s+median\s+of\s+\S+(?:\s+per\s+\S+)?\.?$/i,
+    V2: /^In\s+\S+,?\s+Hawai[ʻ'']?i\s+was\s+\S+(?:\s+per\s+\S+)?\s+versus\s+the\s+median\s+of\s+\S+(?:\s+per\s+\S+)?\.?$/i,
     V3: /^Hawai[ʻ'']?i\s+ranks?\s+#\d+\s+of\s+\d+\s+in\s+\d+\.?$/i,
     V4: /^Hawai[ʻ'']?i\s+has\s+the\s+#\d+\s+highest\s+value\s+among\s+\d+\s+states\s+in\s+\d+\s+\([^)]+\)\.?$/i,
     V5: /^Hawai[ʻ'']?i\s+has\s+the\s+#\d+\s+lowest\s+value\s+among\s+\d+\s+states\s+in\s+\d+\s+\([^)]+\)\.?$/i,
@@ -344,6 +344,13 @@ function parseRankAssertion(claim) {
     if (top) {
         const n = /^\d+$/.test(top[1]) ? +top[1] : WORD_NUM[top[1]];
         return { text: `rank <= ${n}`, test: (r) => r <= n };
+    }
+    // "one of the 10 states losing the biggest share": either end, since which
+    // one depends on the metric's framing.
+    const oneOf = c.match(/\bone of the (\d+|three|five|ten) states\b/);
+    if (oneOf) {
+        const n = /^\d+$/.test(oneOf[1]) ? +oneOf[1] : WORD_NUM[oneOf[1]];
+        return { text: `rank <= ${n} or within ${n} of the bottom`, test: (r, t) => r <= n || r > t - n };
     }
     // Fraction bands ("top quarter"), matching parseRankBand in
     // audit-narrative-numbers.js. Without these, a claim phrased as a
